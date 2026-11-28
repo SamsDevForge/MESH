@@ -1,0 +1,43 @@
+name: Research validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install figure and validation dependencies
+        run: python -m pip install -r figures/requirements.txt PyYAML==6.0.2
+      - name: Generate mathematical figures
+        run: python figures/generate.py
+      - name: Validate research sources
+        run: python manuscripts/validate.py
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.7.32'
+          tinytex: true
+      - name: Install SVG converter
+        run: sudo apt-get update && sudo apt-get install -y inkscape
+      - name: Render manuscripts
+        run: quarto render
+      - name: Verify PDF outputs
+        run: |
+          test "$(find _output -type f -name 'index.pdf' | wc -l)" -eq 2
+          find _output -type f -name '*.pdf' -print
+          git rev-parse HEAD > _output/source-commit.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mesh-manuscript-build
+          path: |
+            _output/**/*.pdf
+            _output/source-commit.txt
+            figures/generated/*.pdf
+          if-no-files-found: error
