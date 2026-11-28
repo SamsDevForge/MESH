@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Command-line entry points for the MESH simulation package."""
+
+import argparse
+from pathlib import Path
+
+
+def main():
+    parser = argparse.ArgumentParser(description="MESH-R1 mathematical verification (S0)")
+    commands = parser.add_subparsers(dest="command", required=True)
+    run = commands.add_parser("run", help="write study tables and mathematical checks")
+    run.add_argument("--config", type=Path, required=True)
+    run.add_argument("--out", type=Path, required=True)
+    analyze = commands.add_parser("analyze", help="render the six figures from study tables")
+    analyze.add_argument("--run", type=Path, required=True)
+    demo = commands.add_parser("demo", help="serve the interactive demonstration on loopback")
+    demo.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args()
+    try:
+        if args.command == "run":
+            from .study import run_study
+            run_study(args.config, args.out)
+            print(f"Completed S0 study: {args.out}")
+        elif args.command == "analyze":
+            from .plots import render
+            render(args.run)
+            print(f"Rendered S0 figures: {args.run / 'figures'}")
+        else:
+            from .demo import serve
+            serve(args.port)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.exit(1, f"mesh-sim: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

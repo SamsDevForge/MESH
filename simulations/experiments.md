@@ -1,6 +1,6 @@
 # Experiment registry
 
-All entries are proposed; no source implementation or results exist. These are research protocols to refine before preregistration, not completed experiments.
+All registered experiments are proposed. S0 verifies the equations for the aggregate MESH-R1 model and precedes the registered experiments. [S0 mathematical verification](README.md)
 
 | Experiment | Prediction | Matched comparison and primary outcome |
 |---|---|---|

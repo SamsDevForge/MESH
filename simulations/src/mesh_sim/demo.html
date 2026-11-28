@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MESH-R1 Feedback Explorer</title>
+<style>
+  :root { font: 16px/1.5 "Geist", system-ui, sans-serif; color: #15263a; background: #f3f6f8;
+          --line: #d5dfe5; --p: #0069a5; --e: #a64900; }
+  * { box-sizing: border-box; }
+  main { width: min(1180px, calc(100% - 2rem)); margin: 3rem auto; }
+  header { margin-bottom: 1.6rem; }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; letter-spacing: -.055em; margin: 0; }
+  p { margin: .55rem 0 0; color: #46576a; }
+  .layout { display: grid; grid-template-columns: minmax(330px, 2fr) minmax(0, 3fr); gap: 1rem; }
+  section, form { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 1.15rem; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .wide { grid-column: 1 / -1; }
+  label { display: block; font-size: .86rem; font-weight: 650; }
+  input { display: block; width: 100%; padding: .5rem; border: 1px solid #b4c2cc; border-radius: 5px;
+          margin-top: .2rem; font: inherit; color: inherit; }
+  button { border: 1px solid #174c70; padding: .45rem .85rem; border-radius: 5px; font: inherit; cursor: pointer;
+           color: white; background: #174c70; }
+  button[type=reset] { color: #174c70; background: #fff; }
+  .buttons { display: flex; gap: .5rem; margin-top: .9rem; }
+  h2 { font-size: 1.1rem; margin: 0; }
+  .legend { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: .3rem; font-size: .9rem; }
+  .legend span::before { content: ""; display: inline-block; width: 1.2rem; margin-right: .35rem;
+                        vertical-align: middle; border-top: 3px solid var(--p); }
+  .legend span+span::before { border-top: 3px dashed var(--e); }
+  canvas { display: block; width: 100%; height: 290px; margin: .85rem 0; }
+  #status { font-size: .85rem; min-height: 1.5em; }
+  #status[data-error] { color: #9a2020; }
+  #ending { font-variant-numeric: tabular-nums; }
+  @media (max-width: 780px) { .layout { grid-template-columns: 1fr; } main { margin-top: 1.5rem; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>MESH-R1 Feedback Explorer</h1>
+    <p>P04 mathematical illustration. Explore how two aggregate states respond to feedback and delay.</p>
+  </header>
+  <div class="layout">
+    <form id="parameters">
+      <div class="fields">
+        <label>Exposure intercept u<input name="u" type="number" step="any" value="-1" required></label>
+        <label>Evaluation intercept v<input name="v" type="number" step="any" value="-1" required></label>
+        <label>Evaluation → exposure b<input name="b" type="number" step="any" value="2" required></label>
+        <label>Exposure → evaluation g<input name="g" type="number" step="any" value="2" required></label>
+        <label>Exposure rate α<input name="alpha" type="number" min="0" max="1" step="any" value="0.25" required></label>
+        <label>Evaluation rate β<input name="beta" type="number" min="0" max="1" step="any" value="0.5" required></label>
+        <label>Delay d (updates)<input name="d" type="number" min="0" max="100" value="0" required></label>
+        <label>Horizon (updates)<input name="horizon" type="number" min="1" max="2000" value="140" required></label>
+        <label>Initial evaluation e[0]<input name="e0" type="number" min="0" max="1" step="any" value="0.8" required></label>
+        <label class="wide">Exposure history p[−d] through p[0]
+          <input name="history" value="0.2" required aria-describedby="history-note">
+        </label>
+      </div>
+      <p id="history-note">Use d + 1 comma-separated values between 0 and 1, oldest first. Rates must exceed 0.</p>
+      <div class="buttons"><button type="submit">Run model</button><button type="reset">Reset</button></div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+    <section aria-labelledby="trajectory-title">
+      <h2 id="trajectory-title">State trajectories</h2>
+      <div class="legend"><span>Exposure p</span><span>Evaluation e</span></div>
+      <canvas id="graph" role="img" aria-label="Exposure and evaluation by model update"></canvas>
+      <p id="ending" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+<script>
+const form = document.querySelector("#parameters");
+const status = document.querySelector("#status");
+const ending = document.querySelector("#ending");
+const canvas = document.querySelector("#graph");
+let trajectory;
+let request;
+
+function draw() {
+  const {width, height} = canvas.getBoundingClientRect();
+  const density = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * density);
+  canvas.height = Math.round(height * density);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(density, density);
+  const left = 42, right = width - 12, top = 14, bottom = height - 47;
+  const x = (t, horizon) => left + t * (right - left) / horizon;
+  const y = value => bottom - value * (bottom - top);
+  ctx.font = "12px system-ui";
+  ctx.fillStyle = "#46576a";
+  ctx.textAlign = "right";
+  for (const value of [0, .25, .5, .75, 1]) {
+    ctx.strokeStyle = "#dce4e8";
+    ctx.beginPath(); ctx.moveTo(left, y(value)); ctx.lineTo(right, y(value)); ctx.stroke();
+    ctx.fillText(String(value), left - 8, y(value) + 4);
+  }
+  if (!trajectory) return;
+  const horizon = trajectory.p.length - 1;
+  ctx.textAlign = "center";
+  for (const step of new Set([0, Math.round(horizon / 4), Math.round(horizon / 2),
+      Math.round(3 * horizon / 4), horizon])) {
+    ctx.fillText(String(step), x(step, horizon), bottom + 18);
+  }
+  ctx.fillText("Model update", (left + right) / 2, height - 7);
+  function line(values, color, dash) {
+    ctx.beginPath();
+    values.forEach((value, step) => {
+      if (step === 0) ctx.moveTo(x(step, horizon), y(value));
+      else ctx.lineTo(x(step, horizon), y(value));
+    });
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.setLineDash(dash);
+    ctx.stroke();
+  }
+  line(trajectory.p, "#0069a5", []);
+  line(trajectory.e, "#a64900", [7, 4]);
+}
+
+async function run() {
+  request?.abort();
+  const current = new AbortController();
+  request = current;
+  const inputs = new URLSearchParams(new FormData(form));
+  status.removeAttribute("data-error");
+  status.textContent = "Calculating…";
+  try {
+    const response = await fetch("/trajectory?" + inputs, {signal: current.signal});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    trajectory = data;
+    ending.textContent = "Last computed state · p = " + data.p.at(-1).toFixed(6) +
+      " · e = " + data.e.at(-1).toFixed(6);
+    status.textContent = data.p.length - 1 + " model updates completed.";
+  } catch (error) {
+    if (current.signal.aborted) return;
+    status.dataset.error = "";
+    status.textContent = error.message;
+    trajectory = undefined;
+    ending.textContent = "";
+  }
+  draw();
+}
+
+form.addEventListener("submit", event => { event.preventDefault(); run(); });
+form.addEventListener("reset", () => setTimeout(run, 0));
+new ResizeObserver(draw).observe(canvas);
+run();
+</script>
+</body>
+</html>

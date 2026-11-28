@@ -12,3 +12,5 @@ _output/
 *_files/
 
 figures/generated/
+*.egg-info/
+results/local/

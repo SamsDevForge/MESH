@@ -1,0 +1,6 @@
+base = "s0-smoke.toml"
+
+[sweep]
+limit = 12.0
+points = 65
+delays = [0, 4]

@@ -1,0 +1,74 @@
+[defaults]
+u = -1.0
+v = -1.0
+b = 2.0
+g = 2.0
+alpha = 0.25
+beta = 0.5
+d = 0
+history = [0.2]
+e0 = 0.8
+horizon = 140
+
+# Each study samples the centered equilibrium at p=e=0.5 for stability
+# and sensitivity, and follows all detected branches for b=g.
+[sweep]
+limit = 8.0
+points = 9
+delays = [0, 4]
+
+[cases.uncoupled]
+u = 0.0
+v = 0.0
+b = 0.0
+g = 0.0
+
+[cases.reciprocal]
+sample_size = 40
+seed = 42
+
+[cases.exposure_only]
+u = 0.0
+b = 0.0
+
+[cases.evaluation_only]
+v = 0.0
+g = 0.0
+
+[cases.strong_low]
+u = -3.0
+v = -3.0
+b = 6.0
+g = 6.0
+history = [0.2]
+e0 = 0.2
+
+[cases.strong_high]
+u = -3.0
+v = -3.0
+b = 6.0
+g = 6.0
+history = [0.8]
+e0 = 0.8
+
+[cases.saturation]
+u = 16.0
+v = -14.0
+b = 6.0
+g = -3.0
+
+[cases.delay_0]
+history = [0.5]
+e0 = 0.5
+interventions = [{t = 8, u = 0.2, v = -1.0}]
+
+[cases.delay_4]
+d = 4
+history = [0.5, 0.5, 0.5, 0.5, 0.5]
+e0 = 0.5
+interventions = [{t = 8, u = 0.2, v = -1.0}]
+
+[cases.delay_index]
+d = 2
+history = [0.2, 0.7, 0.5]
+e0 = 0.5

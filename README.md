@@ -45,7 +45,7 @@ The central question is whether explicitly modelling this reciprocal coupling yi
 
 ## Research status
 
-Framework, expanded foundational manuscript, reduced mathematical model, conditional deductions, conceptual figures, reproducible mathematical figure sources and proposed experimental protocols are documented. [Review and release gates](research-notes/review-and-release.md) remain open. Originality assessment, simulation implementation, validation, empirical evidence and academic author review remain pending. No simulation result or peer review is claimed.
+The foundational manuscript, reduced mathematical model, conceptual figures, and experiment protocols are documented. [S0 mathematical verification](simulations/README.md) implements MESH-R1 with reproducible numerical checks and figures. Implementation of the registered experiments, empirical validation, and independent review are pending. [Review and release criteria](research-notes/review-and-release.md)
 
 ## Citation and licensing
 
