@@ -13,8 +13,8 @@ format:
     pdf-engine: lualatex
     number-sections: true
     colorlinks: true
-    fig-pos: H
-    keep-tex: false
+    fig-pos: htbp
+    keep-tex: true
     toc: true
     toc-depth: 2
     cite-method: citeproc

@@ -27,6 +27,76 @@ For a differentiable deterministic reduction, local stability at an equilibrium 
 
 Compare the coupled model with fixed expectations, learning-only, conventional preference–trait coevolution, frequency-dependent selection, and gene–culture models. Distinguish lack of fit from non-identifiability; test held-out predictions and ablations. A null or destabilizing coupling must be possible.
 
+## Explicit bounded reciprocal model (MESH-R1)
+
+This is a reduced dynamical model of aggregate states, independent of MESH-UV. It is not an inheritance model or a model of the fitness of human phenotypes. Let \(p_t\in[0,1]\) be an independently measured normalized population/exposure statistic for an abstract system (e.g. the composition of encountered neutral features), and \(e_t\in[0,1]\) an aggregate evaluation statistic measured separately from action. A time step is fixed within a study; its biological duration is not assumed. Context is held constant for the following deductions.
+
+Define \(S(z)=1/(1+\exp(-z))\). For finite \(u,v,b,g\), rates \(0<\alpha,\beta\leq1\), and integer delay \(d\geq0\), consider
+
+\[
+p_{t+1}=(1-\alpha)p_t+\alpha S(u+b e_t),
+\qquad
+e_{t+1}=(1-\beta)e_t+\beta S(v+g p_{t-d}).
+\]
+
+Here \(u,v\) represent context and background processes, \(b,g\) are signed aggregate response coefficients, and \(\alpha,\beta\) describe rates of relaxation. The rates do not directly encode selection coefficients. The first link summarizes an effective state response; it must eventually be derived or estimated from independently specified ecological, transmission and behavioural processes. Neither coefficient is assumed positive. Set initial histories \(p_{-d},\ldots,p_0,e_0\) inside the unit interval. Convexity of each update and \(0<S<1\) imply boundedness by induction. The model imposes no target optimum, assigns no intrinsic disadvantage to rarity and contains no demographic or mortality mechanism.
+
+### Equilibria and weak coupling
+
+At a fixed point \(p^*=S(u+b e^*)\) and \(e^*=S(v+g p^*)\); the delay and rates do not change these equations. Substitution gives the continuous self-map \(T(p)=S(u+bS(v+gp))\). Since \(T(0)>0\) and \(T(1)<1\), at least one equilibrium exists. Since \(S'\le 1/4\), \(|T'|\le |bg|/16\). Thus \(|bg|<16\) is sufficient for a unique equilibrium by contraction of this scalar fixed-point map; it is not asserted to be a necessary condition or a proof of global stability for every delayed dynamical system.
+
+Write \(s_p=p^*(1-p^*)\), \(s_e=e^*(1-e^*)\), and \(K=bg s_p s_e\), the local loop gain. On a regular equilibrium branch \(K\ne1\), implicit differentiation with respect to \(u\) at fixed other parameters gives
+
+\[
+\frac{\partial p^*}{\partial u}=\frac{s_p}{1-K},\qquad
+\frac{\partial e^*}{\partial u}=\frac{g s_e s_p}{1-K}.
+\]
+
+Positive loop gain below one amplifies the local equilibrium response relative to holding the second state fixed; negative gain attenuates it. The formula is local, not a statement about fitness. Near \(K=1\) the derivative may become large and linear inference may fail. If \(b=0\) or \(g=0\) the reciprocal loop vanishes even if one-way effects persist. Saturation (\(s_p\) or \(s_e\) small) also reduces local gain.
+
+### Local stability without delay
+
+For \(d=0\), perturbations around an interior equilibrium have Jacobian
+
+\[
+J=\begin{pmatrix}1-\alpha&\alpha b s_p\\
+\beta g s_e&1-\beta\end{pmatrix}.
+\]
+
+The characteristic polynomial is \(\lambda^2-\tau\lambda+\Delta\), where
+\(\tau=2-\alpha-\beta\) and \(\Delta=(1-\alpha)(1-\beta)-\alpha\beta K\).
+The strict real-coefficient quadratic Schur conditions are
+
+\[
+1-\tau+\Delta=\alpha\beta(1-K)>0,
+\]
+\[
+1+\tau+\Delta=4-2\alpha-2\beta+\alpha\beta(1-K)>0,
+\]
+\[
+1-\Delta=\alpha+\beta-\alpha\beta+\alpha\beta K>0.
+\]
+
+For the allowed rates these reduce to \(1-1/\alpha-1/\beta<K<1\). Strict inequalities imply local asymptotic stability; equality needs nonlinear or higher-order analysis, and an eigenvalue outside the unit disk implies instability. Oscillation or overshoot is possible, not guaranteed, for negative feedback; the discriminant \(\tau^2-4\Delta\) distinguishes real from complex-conjugate linear modes. Positive feedback need not be unstable and negative feedback need not be stable.
+
+### Delay, history and stochasticity
+
+For \(d\ge1\), eliminating the two linearized state amplitudes gives the characteristic equation
+
+\[
+\lambda^d[\lambda-(1-\alpha)][\lambda-(1-\beta)]-\alpha\beta K=0.
+\]
+
+Its roots (with multiplicity) determine local stability of the augmented history state. A delay changes the spectrum without changing the fixed-point equation. A small learning rate or delay can produce lag between observations and evaluation after a context shift; the magnitude and sign must be calculated for a defined perturbation. A different starting state can change the transient; persistent path dependence requires multiple attracting states or other memory, not merely slow convergence. Multiple equilibria are possible in a saturating map but are not inferred from the existence of a single unstable fixed point.
+
+A possible stochastic observation model is \(\widehat p_t=M_t/m_t\), with \(M_t\mid p_t\sim\mathrm{Binomial}(m_t,p_t)\) for independently sampled abstract encounters and known sample size \(m_t\). Then \(E[\widehat p_t\mid p_t]=p_t\) and \(\mathrm{Var}(\widehat p_t\mid p_t)=p_t(1-p_t)/m_t\). This models sampling noise, not genetic drift. Process stochasticity, demographic events and inheritance require separate state transitions; confidence intervals must distinguish measurement noise from process noise. Model identification requires independent temporal observations of both states and controlled exposure or context variation; joint trajectories alone do not establish causal direction.
+
+### Interpretation and limits
+
+R1 supplies conditional mathematical deductions about aggregate feedback, not evidence that affect influences biological selection. Its form overlaps generic reciprocal dynamical systems. Frequency dependence may enter through the exposure statistic, but a biological frequency-dependent selection model requires explicit transmission and fitness mechanisms. No extinction or divergence result follows solely from R1. To connect it to P04, independently measure the mediating affect/behaviour link and compare R1 with one-way, shared-context and established coevolutionary models using held-out perturbations. To connect it to P03 or P05, independently justify the ecological and inheritance or demographic link rather than interpreting a scalar statistic as genetic or population fitness.
+
+**Boundary conditions:** no heritable variation implies no inferred genetic transmission from this loop; purely learned evaluation may still change behaviour or exposure. Random mating removes a mate-preference route but not all ecological or social routes. Solitary systems can support exposure–evaluation feedback without conspecific affiliation. No evaluative capacity or no consequential behavioural link makes that route absent. Rapid external context change can dominate the loop; near-zero coupling can be scientifically negligible. These are limits, not exceptions added to save the hypothesis.
+
 ## Decision-making under uncertainty
 
 A simple binary risk-decision model compares expected costs of a false alarm versus a missed event. Under zero cost for correct decisions and calibrated posterior probability q, the lower expected-cost cautious action is selected when q exceeds C_FP/(C_FP+C_FN). This is a generic signal-detection result, not specific evidence for MESH. Define costs and ecological outcomes independently; subjective unfamiliarity is not a risk estimate. Include benefits of interaction, uncertainty and other response options as appropriate.

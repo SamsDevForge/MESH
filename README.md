@@ -41,11 +41,11 @@ The central question is whether explicitly modelling this reciprocal coupling yi
 
 [Mathematical framework](framework/mathematical-framework.md) · [Predictions](framework/predictions.md) · [Experiment registry](simulations/experiments.md) · [Results](results/README.md).
 
-[Literature synthesis](literature/review.md) · [Bibliography](literature/references.bib) · [Original observations](research-notes/original-observations.md).
+[Literature synthesis](literature/review.md) · [Originality assessment](literature/originality-assessment.md) · [Candidate applications](applications/README.md) · [Bibliography](literature/references.bib) · [Original observations](research-notes/original-observations.md).
 
 ## Research status
 
-Framework, manuscript sources, conceptual figures and proposed experimental protocols are documented. Originality assessment, simulation implementation, validation, empirical evidence and academic author review remain pending. No simulation result or peer review is claimed.
+Framework, expanded foundational manuscript, reduced mathematical model, conditional deductions, conceptual figures, reproducible mathematical figure sources and proposed experimental protocols are documented. [Review and release gates](research-notes/review-and-release.md) remain open. Originality assessment, simulation implementation, validation, empirical evidence and academic author review remain pending. No simulation result or peer review is claimed.
 
 ## Citation and licensing
 

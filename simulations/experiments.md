@@ -20,3 +20,8 @@ For each ID record: proposition/prediction; scientific question; model and compa
 No numerical thresholds have yet been selected. Report uncertainty across independent repetitions rather than pseudoreplicated agents. Use preregistration, sensitivity checks, held-out evaluation, model comparison at matched complexity and negative controls. Distinguish model sufficiency from historical causal evidence. Avoid assigning desirability or biological risk from rarity.
 
 ![Traceability diagram](../figures/10-experimental-architecture.svg)
+
+
+## Refinement of EXP04.1 and EXP04.2
+
+MESH-R1 is a reduced illustrative aggregate model, not the biological simulation. Before implementation, specify the neutral exposure statistic and independent evaluation measurement, time unit, context intervention, and sampling plan. For H04.1, vary exposure under matched present context and measure subsequent evaluation and uncertainty. For H04.2, compare models with fixed or one-way expectations, shared context, conventional reciprocal preference–trait and cultural learning, and a coupled candidate. Assess held-out perturbation response, error and model complexity; identify both links, not merely fit aggregate trajectories. Estimate sensitivity to delays, initial conditions and stochastic observation error. A fitted R1 alone does not establish selection, and no model should infer fitness from rarity.

@@ -14,6 +14,8 @@ This is a targeted, non-systematic synthesis. Prior bibliographic notes remain i
 | Uncanny valley | Mori (2012), MacDorman & Chattopadhyay (2016), Diel & MacDorman (2021), Laue (2017) | Test appraisal and independent resemblance–discrepancy dimensions; existing perceptual explanations are serious competitors |
 | Contradictory evidence | Lewkowicz & Ghazanfar (2012) report developmental visual preferences; Diel & Lewis (2022) report context-dependent distortion sensitivity; Spikins et al. (2018) discuss care | Strictly reproductive accounts face challenges; cooperation and diversity can be beneficial. Consider null/negative results and alternative mechanisms |
 
+See the dedicated [originality and comparison assessment](originality-assessment.md) for the nine-framework comparison, claim hierarchy and targeted verification log.
+
 ## Novelty criterion
 
 Explicitly specify a coupled affect–expectation–behaviour–population model, measure its links separately, and show a reproducible predictive improvement over existing preference–trait, learning, gene–culture and eco-evolutionary models. The label MESH is not evidence of scientific originality.

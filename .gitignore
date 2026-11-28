@@ -10,3 +10,5 @@ venv/
 .quarto/
 _output/
 *_files/
+
+figures/generated/

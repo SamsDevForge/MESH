@@ -16,7 +16,7 @@ Mori's uncanny valley describes a possible nonmonotonic relationship between hum
 
 The author's original observation is that affinity may initially rise while reproductive relevance remains limited. As resemblance increases, specialized appraisal may change how discrepancies are weighted. A large discrepancy-related response could outweigh baseline affinity; recovery is possible as perceived inconsistency falls. Laue's discussion of intimacy and humanlike robots provides relevant prior art [@laue2017]. RETM is a working label.
 
-![Illustrative mathematical curves with arbitrary coefficients; not measured or fitted data.](../../figures/07-evaluation-threshold.svg){#fig-evaluation-threshold width=95%}
+![Mathematical illustration: baseline x, logistic activation with a=14 and t=0.65, and net affinity x−0.9 R(x) sin(πx). Arbitrary coefficients; not measured or fitted data.](../../figures/generated/07-evaluation-threshold.pdf){#fig-evaluation-threshold width=95%}
 
 # Independent resemblance and discrepancy
 
@@ -34,11 +34,11 @@ $$ {#eq-threshold}
 
 Equations @eq-affinity and @eq-threshold can produce nonlinear patterns by construction. They are descriptive candidates, not proof of emergence. Independent stimulus paths across the surface can yield a dip, monotonic increase, or no consistent relationship.
 
-![Illustrative affinity surface A = x − 0.9 R(x)d with R logistic (a = 14, t = 0.65). Arbitrary parameters; no experimental values.](../../figures/08-response-surface.svg){#fig-response-surface width=95%}
+![Illustrative affinity surface A = x − 0.9 R(x)d with R logistic (a = 14, t = 0.65). Arbitrary parameters; no experimental values.](../../figures/generated/08-response-surface.pdf){#fig-response-surface width=95%}
 
 # Competing accounts and predictions
 
-Reproductive appraisal is not sexual attraction or general recognition. Infant visual preference results [@lewkowicz2012] and expertise-dependent sensitivity to distortion [@diel2022] challenge a strictly reproductive explanation. Independently vary resemblance, discrepancy, context and exposure. Test P06/H06.1 for a dip and recovery on held-out synthetic stimuli, and H06.2 for added explanatory value of independently measured reproductive relevance in appropriate adult contexts. Compare perceptual-only models and distinguish affinity, eeriness, disgust and attractiveness.
+Reproductive appraisal is not sexual attraction or general recognition. Infant visual preference results [@lewkowicz2012] and expertise-dependent sensitivity to distortion [@diel2022; @diel2022expertise] challenge a strictly reproductive explanation. Independently vary resemblance, discrepancy, context and exposure. Test P06/H06.1 for a dip and recovery on held-out synthetic stimuli, and H06.2 for added explanatory value of independently measured reproductive relevance in appropriate adult contexts. Compare perceptual-only models and distinguish affinity, eeriness, disgust and attractiveness.
 
 # Limitations and conclusion
 

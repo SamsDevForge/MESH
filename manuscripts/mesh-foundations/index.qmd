@@ -12,6 +12,12 @@ bibliography: ../../literature/references.bib
 
 Evolutionary processes shape organisms' capacities for perception and action. Behaviour can in turn influence evolutionary outcomes. Preference–trait coevolution already formalizes reciprocal changes [@lande1981; @kirkpatrick1982], and niche construction describes the modification of selection environments by organisms [@laland2016]. MESH asks whether an explicitly measured coupling of affect, expectations, behaviour and changing population distributions adds predictive value to these established frameworks.
 
+## Research problem and gap
+
+A population's distribution of observable features shapes the sensory and social information available to its members. Such information may change the expectations against which later stimuli are evaluated. Conversely, some decisions based on evaluation may affect the ecological or reproductive processes that determine future population composition. This raises a problem of reciprocal causation: a response may depend on a distribution that previous responses helped shape.
+
+Existing theories already address related dynamics. Preference–trait coevolution explicitly models mutual change in preferences and traits; frequency-dependent selection allows consequences to vary with composition; niche construction and gene–culture coevolution provide pathways through modified environments and learned transmission [@lande1981; @kirkpatrick1982; @otto2008; @laland2016; @laland2001]. No general absence of reciprocal causation in evolutionary theory is asserted. MESH targets a narrower unresolved empirical question: does an independently measured affective and context-conditioned expectation state add explanatory or predictive information beyond these models, and can its directional links be identified rather than merely fitted? The gap is a proposed research target, not an established omission in all prior literature.
+
 # Fundamental research proposition
 
 Organisms develop mechanisms that recognize, interpret and evaluate their surroundings. Evaluation may influence decisions relevant to survival, reproduction and social interaction. Where these decisions affect transmission of heritable variation, population composition may change. Subsequent exposures and selection pressures may modify evaluation itself. This proposed reciprocal relationship is central to MESH.
@@ -19,6 +25,8 @@ Organisms develop mechanisms that recognize, interpret and evaluate their surrou
 ![Conceptual MESH mechanism. Each arrow is a proposed causal link requiring independent evidence.](../../figures/01-reciprocal-mechanism.svg){#fig-reciprocal-mechanism width=95%}
 
 # Six foundational propositions
+
+The **central hypothesis (P04)** is reciprocal coupling. P01–P03 supply the origin and mediation questions that make this coupling biologically interpretable; P05 is a conditional downstream extension, while P06 concerns independently testable manifestations. These roles distinguish the candidate contribution from supporting principles already present in evolutionary theory. They do not assign identical novelty to all six propositions or imply a demonstrated causal dependency.
 
 P04 is the central coupling; the other propositions investigate origins, component processes, downstream consequences or observable applications. The complete [proposition registry](../../framework/propositions.md) contains assumptions, mechanisms, predictions, prior literature, counterexamples and weakening criteria. Identifiers are stable across revisions.
 
@@ -37,9 +45,15 @@ P04 is the central coupling; the other propositions investigate origins, compone
 
 ## P01: Emergence
 
+Evaluation is operationally defined as positive or negative affect toward a stimulus, rather than recognition accuracy or an action. Recognition may be adaptive before any specialized affective response exists. Context-dependent appraisal can subsequently change the relevance of a discrepancy, and learning may establish affective associations. Selection on these component capacities can indirectly produce a response that was not itself directly selected. The competing possibilities are direct selection on sensitivity, indirect emergence, generalized perceptual learning, or combinations of these. The proposition requires variation in response, independent exposure measurements and, for an evolutionary inheritance claim, evidence of heritable variation. If a learning-only model adequately predicts the response, an added inherited mechanism is unsupported.
+
 A candidate sequence is basic recognition, conspecific recognition, context-sensitive appraisal, discrepancy sensitivity, affective association, and emergent behavioural response. It is a conceptual ordering of capacities, not a reconstructed phylogeny. Tinbergen's four questions distinguish mechanism, ontogeny, function and history [@tinbergen1963]. Direct adaptive selection on an affective response and indirect emergence from selected capacities are distinct explanations.
 
 ## P02–P03: Behavioural mediation and phenotypic change
+
+P02 separates subjective evaluation from decisions: affect may influence what an organism attends to or how it acts, but context, incentives and constraints can override it. The prediction concerns incremental explanatory value of measured affect after those variables are accounted for. Correlation between affect and action alone is insufficient because both may be driven by recognition or context.
+
+P03 requires an additional link from action to differential transmission of a heritable feature. Changing exposure or a learned phenotype is not by itself genetic evolution. Differential reproductive outcomes may alter distributions without improving ecological fitness, and their effect can be masked or reversed by drift, migration, mutation or changing environmental conditions. The historical proposition is that socially mediated processes might contribute to variation in prevalence, not that particular human conditions were eliminated or that their absence benefits populations. Distinguish actual biological outcomes from subjective appraisals; appearance, rarity and disability are not reliable indicators of fitness.
 
 Affect, action and biological consequences are distinct. Unequal costs of errors under uncertainty can explain some disproportionately cautious responses [@nesse2005]. False positives can be costly, and subjective deviation is not objective risk. Reproductive decisions can change trait frequencies without implying adaptive improvement [@lande1981; @kirkpatrick1982; @koeslag1994]. The original historical proposal concerns possible changes in trait prevalence through social and reproductive outcomes; it does not establish disappearance of any specific variant.
 
@@ -63,6 +77,92 @@ Equations @eq-population and @eq-evaluation describe possible cross-dependence, 
 
 ![Conceptual distinction between one-way change and reciprocal dynamics.](../../figures/05-population-feedback.svg){#fig-population-feedback width=95%}
 
+## Explicit bounded reciprocal model (MESH-R1)
+
+This is a reduced dynamical model of aggregate states, independent of MESH-UV. It is not an inheritance model or a model of the fitness of human phenotypes. Let $p_t\in[0,1]$ be an independently measured normalized population/exposure statistic for an abstract system (e.g. the composition of encountered neutral features), and $e_t\in[0,1]$ an aggregate evaluation statistic measured separately from action. A time step is fixed within a study; its biological duration is not assumed. Context is held constant for the following deductions.
+
+Define $S(z)=1/(1+\exp(-z))$. For finite $u,v,b,g$, rates $0<\alpha,\beta\leq1$, and integer delay $d\geq0$, consider
+
+$
+p_{t+1}=(1-\alpha)p_t+\alpha S(u+b e_t),
+\qquad
+e_{t+1}=(1-\beta)e_t+\beta S(v+g p_{t-d}).
+$
+
+Here $u,v$ represent context and background processes, $b,g$ are signed aggregate response coefficients, and $\alpha,\beta$ describe rates of relaxation. The rates do not directly encode selection coefficients. The first link summarizes an effective state response; it must eventually be derived or estimated from independently specified ecological, transmission and behavioural processes. Neither coefficient is assumed positive. Set initial histories $p_{-d},\ldots,p_0,e_0$ inside the unit interval. Convexity of each update and $0<S<1$ imply boundedness by induction. The model imposes no target optimum, assigns no intrinsic disadvantage to rarity and contains no demographic or mortality mechanism.
+
+### Equilibria and weak coupling
+
+At a fixed point $p^*=S(u+b e^*)$ and $e^*=S(v+g p^*)$; the delay and rates do not change these equations. Substitution gives the continuous self-map $T(p)=S(u+bS(v+gp))$. Since $T(0)>0$ and $T(1)<1$, at least one equilibrium exists. Since $S'\le 1/4$, $|T'|\le |bg|/16$. Thus $|bg|<16$ is sufficient for a unique equilibrium by contraction of this scalar fixed-point map; it is not asserted to be a necessary condition or a proof of global stability for every delayed dynamical system.
+
+Write $s_p=p^*(1-p^*)$, $s_e=e^*(1-e^*)$, and $K=bg s_p s_e$, the local loop gain. On a regular equilibrium branch $K\ne1$, implicit differentiation with respect to $u$ at fixed other parameters gives
+
+$
+\frac{\partial p^*}{\partial u}=\frac{s_p}{1-K},\qquad
+\frac{\partial e^*}{\partial u}=\frac{g s_e s_p}{1-K}.
+$
+
+Positive loop gain below one amplifies the local equilibrium response relative to holding the second state fixed; negative gain attenuates it. The formula is local, not a statement about fitness. Near $K=1$ the derivative may become large and linear inference may fail. If $b=0$ or $g=0$ the reciprocal loop vanishes even if one-way effects persist. Saturation ($s_p$ or $s_e$ small) also reduces local gain.
+
+### Local stability without delay
+
+For $d=0$, perturbations around an interior equilibrium have Jacobian
+
+$
+J=\begin{pmatrix}1-\alpha&\alpha b s_p\\
+\beta g s_e&1-\beta\end{pmatrix}.
+$
+
+The characteristic polynomial is $\lambda^2-\tau\lambda+\Delta$, where
+$\tau=2-\alpha-\beta$ and $\Delta=(1-\alpha)(1-\beta)-\alpha\beta K$.
+The strict real-coefficient quadratic Schur conditions are
+
+$
+1-\tau+\Delta=\alpha\beta(1-K)>0,
+$
+$
+1+\tau+\Delta=4-2\alpha-2\beta+\alpha\beta(1-K)>0,
+$
+$
+1-\Delta=\alpha+\beta-\alpha\beta+\alpha\beta K>0.
+$
+
+For the allowed rates these reduce to $1-1/\alpha-1/\beta<K<1$. Strict inequalities imply local asymptotic stability; equality needs nonlinear or higher-order analysis, and an eigenvalue outside the unit disk implies instability. Oscillation or overshoot is possible, not guaranteed, for negative feedback; the discriminant $\tau^2-4\Delta$ distinguishes real from complex-conjugate linear modes. Positive feedback need not be unstable and negative feedback need not be stable.
+
+### Delay, history and stochasticity
+
+For $d\ge1$, eliminating the two linearized state amplitudes gives the characteristic equation
+
+$
+\lambda^d[\lambda-(1-\alpha)][\lambda-(1-\beta)]-\alpha\beta K=0.
+$
+
+Its roots (with multiplicity) determine local stability of the augmented history state. A delay changes the spectrum without changing the fixed-point equation. A small learning rate or delay can produce lag between observations and evaluation after a context shift; the magnitude and sign must be calculated for a defined perturbation. A different starting state can change the transient; persistent path dependence requires multiple attracting states or other memory, not merely slow convergence. Multiple equilibria are possible in a saturating map but are not inferred from the existence of a single unstable fixed point.
+
+A possible stochastic observation model is $\widehat p_t=M_t/m_t$, with $M_t\mid p_t\sim\mathrm{Binomial}(m_t,p_t)$ for independently sampled abstract encounters and known sample size $m_t$. Then $E[\widehat p_t\mid p_t]=p_t$ and $\mathrm{Var}(\widehat p_t\mid p_t)=p_t(1-p_t)/m_t$. This models sampling noise, not genetic drift. Process stochasticity, demographic events and inheritance require separate state transitions; confidence intervals must distinguish measurement noise from process noise. Model identification requires independent temporal observations of both states and controlled exposure or context variation; joint trajectories alone do not establish causal direction.
+
+### Interpretation and limits
+
+R1 supplies conditional mathematical deductions about aggregate feedback, not evidence that affect influences biological selection. Its form overlaps generic reciprocal dynamical systems. Frequency dependence may enter through the exposure statistic, but a biological frequency-dependent selection model requires explicit transmission and fitness mechanisms. No extinction or divergence result follows solely from R1. To connect it to P04, independently measure the mediating affect/behaviour link and compare R1 with one-way, shared-context and established coevolutionary models using held-out perturbations. To connect it to P03 or P05, independently justify the ecological and inheritance or demographic link rather than interpreting a scalar statistic as genetic or population fitness.
+
+**Boundary conditions:** no heritable variation implies no inferred genetic transmission from this loop; purely learned evaluation may still change behaviour or exposure. Random mating removes a mate-preference route but not all ecological or social routes. Solitary systems can support exposure–evaluation feedback without conspecific affiliation. No evaluative capacity or no consequential behavioural link makes that route absent. Rapid external context change can dominate the loop; near-zero coupling can be scientifically negligible. These are limits, not exceptions added to save the hypothesis.
+
+# Theoretical implications and scope
+
+The deductions above identify conditions for feedback amplification, attenuation, equilibrium uniqueness and local stability in a reduced model. The following are conditional biological implications that require additional models and evidence.
+
+| Implication | Reasoning and necessary condition |
+|---|---|
+| Phenotypic stability | A restoring feedback can dampen perturbations; stability also depends on ecological selection, inheritance and rate parameters. |
+| Divergence | Distinct contexts or persistent histories can produce distinct trajectories; demonstrate reproductive or ecological differentiation rather than treating different evaluations as speciation. |
+| Path dependence | Long-term effects of initial state require persistent memory or multiple attracting states; slow transients alone are insufficient. |
+| Maladaptive feedback | A feedback can persist or lag even as independent environmental outcomes worsen; persistence is not evidence of benefit. |
+| Evolutionary inertia | If evaluation updates more slowly than population/environmental change, mismatches can persist temporarily. Measure the lag rather than inferring it from unfamiliarity. |
+| Population resilience | Evaluation-related behaviour may affect cooperation or ecological interactions, but demographic consequences need independent births, deaths and environmental variation. |
+| Emergent phenomena | Nonlinear responses can arise from interacting components; the particular form and cause must be tested on independent data. |
+
+Boundary conditions are integral. Without heritable variation, learned feedback may operate but genetic change is not implied. Without adequate recognition or affective capacities the proposed evaluation route is absent. Solitary organisms may exhibit environmental feedback but not conspecific social evaluation. Random mating removes mating-preference mediation, not ecological effects. Fast environmental change, weak behavioural consequences, or negligible coupling may render the proposed feedback irrelevant. None of these cases is evidence for MESH by default.
+
 # P05: Population and lineage persistence
 
 Individual reproductive outcomes do not necessarily improve population persistence. Diversity, cooperation, ecology and stochastic demography may change the direction of an effect. Species sorting is a distinct evolutionary level [@jablonski2008]; archaeological accounts of care also challenge a uniformly exclusionary view of ancestral behaviour [@spikins2018]. The original survivorship-bias proposition is conditional: if mechanisms affect persistence, survivors may be an unrepresentative sample. Extinct lineages cannot be presumed to have lacked evaluation mechanisms.
@@ -71,6 +171,10 @@ Individual reproductive outcomes do not necessarily improve population persisten
 
 # P06: Emergent phenomena and applications
 
+The general framework does not predict a universal curve. It predicts that independently specified evaluation mechanisms may change the relationship between perception and affect. The observable response can then differ across contexts and histories. A specific nonlinear response is meaningful only if it follows from independently defined states and measurements rather than being built into a reward or fitted after observing the curve.
+
+Candidate applications beyond MESH-UV include history-dependent divergence, stable or slow-changing expectations, evaluation lag after environmental change and cooperative dynamics. Each must have a distinct outcome and comparator. These are domains for future model development, not additional validated propositions.
+
 Candidate domains include recognition, context-dependent appraisal, phenotypic stability, divergence and maladaptive aversion. The uncanny valley application is described in the separate MESH-UV manuscript. Its failure would not independently refute P04; conversely, a fitted valley cannot validate the foundational causal loop.
 
 # Competing explanations and novelty
@@ -78,6 +182,20 @@ Candidate domains include recognition, context-dependent appraisal, phenotypic s
 Existing frameworks already model preference–trait coevolution, frequency dependence, learning, social selection and reciprocal ecological change. The potential contribution of MESH is a specific, measurable affect–expectation mechanism with distinct predictions. An umbrella name, plausible causal diagram or two coupled equations is not itself evidence of novelty.
 
 ![Conceptual comparator architecture. Model performance has not been measured.](../../figures/09-competing-models.svg){#fig-competing-models width=95%}
+
+# Independently testable predictions
+
+| Prediction | Contrast and interpretation |
+|---|---|
+| H01.1 | Learned vs inherited components of evaluation; lack of incremental performance weakens the added component. |
+| H02.1 | Affect-augmented vs recognition/context-only decisions on held-out observations. |
+| H03.1 | Abstract distribution trajectories vs ordinary ecological and preference–trait comparators. |
+| H04.1 | Controlled exposure composition changes subsequent evaluation, holding context and novelty appropriately matched. |
+| H04.2 | Reciprocal coupling improves held-out response or trajectory prediction compared with established coevolutionary models. |
+| H05.1 | Conditional demographic differences after ecological matching, with either sign or no effect possible. |
+| H06.1–2 | Independent nonlinear dip/recovery and added appraisal relevance relative to perceptual alternatives. |
+
+The P04 test needs evidence in both directions, temporal ordering, independent measures of affect and action, and a design that addresses shared context. Fix estimands, equivalence bounds, complexity penalties, and power before confirmatory experiments. A null result with poor precision is inconclusive; a precise result within an equivalence margin can support a negligible-effect interpretation. Generic predictions such as stability, divergence or lag already follow from other models and cannot alone distinguish MESH.
 
 # Computational research programme
 
@@ -88,6 +206,12 @@ The [prediction registry](../../framework/predictions.md) links each proposition
 # Limitations and ethics
 
 This is a conditional theoretical framework. Historical causal inference requires independent evidence; simulation alone establishes only model-dependent sufficiency. Multilevel refers here to explanatory scales, not an established formal multilevel selection result. Biological fitness is context-dependent and does not measure human dignity. Atypical characteristics and disability are not evidence of danger or inferiority. The historical hypotheses are descriptive; research does not advocate violence, discrimination or reproductive restrictions. Computational work uses abstract nonhuman systems; human or animal research requires appropriate review.
+
+# Discussion
+
+The distinctive research ambition is not a replacement for Darwinian mechanisms. It is a specific account of a possible perceptual and affective intermediary in reciprocal evolutionary dynamics. The reduced model shows that defining a coupling makes mathematical questions tractable, but it also demonstrates why no universal benefit follows: opposite feedback signs and time scales can change local responses, and an absent link removes the loop. Generic mathematical behaviour has many precedents and does not establish biological novelty.
+
+The strongest future evidence would combine independently measured directional effects and predictive gains over genuinely reciprocal alternatives, not just a simulated example that produces a desired result. A positive result for one application would support only the tested claim; failure of the uncanny valley hypothesis would not settle the independent foundational questions. Conversely, if learning, existing coevolutionary dynamics or common causes fully explain the data, MESH's additional coupling may be unnecessary. The framework would then need narrowing or revision.
 
 # Conclusion
 

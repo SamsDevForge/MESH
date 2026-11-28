@@ -1,5 +1,12 @@
 # Research change history
 
+## 2026-11-28 — Academic depth and publication preparation
+
+- Expand foundational reasoning, central/supporting claim hierarchy, theoretical implications, scientific boundaries and independently testable predictions.
+- Define bounded aggregate model R1 with equilibrium, sensitivity, local stability and delay derivations; distinguish these from biological or simulation evidence.
+- Add comparative originality assessment, candidate applications, review/release gates and reproducible vector mathematical figures.
+- Correct and extend targeted bibliography. Full-text review, expert review, simulation execution and rendered-PDF inspection remain pending.
+
 ## 2026-11-28 — Academic restructuring
 
 - Establish MESH foundations as the authoritative working manuscript and MESH-UV as an independent application.

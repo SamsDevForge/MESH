@@ -1,6 +1,6 @@
 # Scientific proposition registry
 
-Stable identifiers are never reused. Status: all propositions are **proposed**, not validated. Their components include established principles; originality of the specific MESH formulation is unverified. P04 is the central proposition. The linked prediction registry is the operational bridge to experiments. Mathematical representations are illustrative and not independent evidence.
+Stable identifiers are never reused. Status: all propositions are **proposed**, not validated. Their components include established principles; originality of the specific MESH formulation is unverified. P04 is the central hypothesis; P01–P03 are supporting mechanism propositions, P05 is a conditional extension, and P06 concerns emergent applications. This hierarchy concerns intellectual role, not demonstrated dependency. The explicit reduced model MESH-R1 and its conditional deductions are in [mathematical foundations](mathematical-framework.md). The linked prediction registry is the operational bridge to experiments. Mathematical representations are illustrative and not independent evidence.
 
 ## MESH-P01 — Evolutionary emergence of affective evaluation
 

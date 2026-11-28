@@ -12,3 +12,10 @@
 | MESH-H06.2 | P06 | Reproductive relevance adds predictive value beyond perceptual mismatch | MESH-EXP06.2 | Proposed |
 
 Thresholds, effect sizes, equivalence margins, power, and estimands must be fixed before confirmatory experiments. Directional predictions should be specified for a particular model after theoretical derivation, not post hoc from results. An inconclusive or null outcome is not automatically falsification; distinguish insufficient power and non-identifiability from evidence against a claim. See [experiment registry](../simulations/experiments.md).
+
+
+## Candidate model-specific deductions (not new confirmed predictions)
+
+The reduced MESH-R1 model makes testable conditional predictions about a normalized exposure statistic and evaluation state. Under independent measurements and a specified equilibrium branch, positive local gain below one amplifies the equilibrium response to a context perturbation, whereas negative gain attenuates it. The no-delay stability interval and delayed characteristic equation are stated in [mathematical foundations](mathematical-framework.md). These are generic dynamical deductions, not evidence of an evolutionary effect or originality. Associate tests with H04.1/H04.2; predefine the model, perturbation, coefficients, comparison, measurement uncertainty and required predictive gain before claiming confirmation.
+
+Other candidate application questions (not additional pillars): Does an exposure-history intervention predict future evaluation at matched present context? Is evaluation lag observable after an independently timed context change? Does adding measured affect predict cooperative actions above incentive-only models? Can an independently validated population model account for divergence or persistence? Assign new IDs only after the author defines distinct estimands and protocols.
