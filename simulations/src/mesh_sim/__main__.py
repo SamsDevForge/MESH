@@ -29,6 +29,9 @@ def main():
     extensions = commands.add_parser("extensions", help="run lag, persistence, and perception studies")
     extensions.add_argument("--config", type=Path, required=True)
     extensions.add_argument("--out", type=Path, required=True)
+    survival = commands.add_parser("uv-survival", help="pilot heritable near-match avoidance in three synthetic species")
+    survival.add_argument("--config", type=Path, required=True)
+    survival.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "run":
@@ -54,10 +57,14 @@ def main():
             from .reciprocal_study import run_reciprocal
             run_reciprocal(args.config, args.out, args.refinement_budget, args.generator_evaluation)
             print(f"Completed milestone 4 reciprocal comparison: {args.out}")
-        else:
+        elif args.command == "extensions":
             from .extensions import run_extensions
             run_extensions(args.config, args.out)
             print(f"Completed milestone 5 extension studies: {args.out}")
+        else:
+            from .uv_survival import run_study
+            run_study(args.config, args.out)
+            print(f"Completed EXP06.3 survival pilot: {args.out}")
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"mesh-sim: {error}\n")
 

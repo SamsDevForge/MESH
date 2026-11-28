@@ -12,6 +12,7 @@ The registry defines the research tests. Exploratory runs verify the aggregate e
 | MESH-EXP05.1 | H05.1 | Abstract demographic models with matched ecological scenarios; persistence distributions, censoring and confounders |
 | MESH-EXP06.1 | H06.1 | Independent synthetic resemblance/discrepancy paths; preregistered dip/recovery criterion versus monotonic or mismatch-only models |
 | MESH-EXP06.2 | H06.2 | Synthetic stimuli and independently defined contextual appraisal in appropriate adult research; incremental held-out predictive value; ethics approval before participant work |
+| MESH-EXP06.3 | Exploratory extension of P05 and P06 | Paired multispecies worlds with an introduced near-match response and four conflict/illness settings. Compare founder survival, offspring and lineage persistence. [S8 protocol](protocols/uv-survival.md) |
 
 ## Protocol completion template
 
