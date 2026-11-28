@@ -24,8 +24,8 @@ jobs:
         with:
           version: '1.7.32'
           tinytex: true
-      - name: Install SVG converter
-        run: sudo apt-get update && sudo apt-get install -y inkscape
+      - name: Install SVG to PDF converter
+        run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
       - name: Render manuscripts
         run: quarto render
       - name: Verify PDF outputs
