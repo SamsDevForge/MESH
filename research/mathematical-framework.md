@@ -1,4 +1,49 @@
-# Provisional mathematical framework
+# MESH: provisional reciprocal mathematical framework
+
+The equations below are proposed structural models, not a completed or validated theory.
+
+## General state dynamics
+
+Let P_t denote population phenotype/genotype distributions, E_t distributions of evaluative mechanisms and expectations, and C_t environmental/social context. At a conceptual level:
+
+```math
+P_{t+1}=\Phi(P_t,E_t,C_t),\qquad E_{t+1}=\Psi(E_t,P_t,C_t).
+```
+
+The two equations alone assert a possible coupling, not a novel mathematical result. For explanatory and predictive use, distinguish genetic evaluation parameters G_t, individual learned expectations L_t, cultural information K_t, environment C_t, and demographic state N_t. Joint distributions may be needed: marginal phenotype and preference frequencies can omit correlations.
+
+### Four scales
+
+1. Perception: independent observations, recognition, context-conditioned expectation and discrepancy; affect is a distinct response.
+2. Behaviour: context-specific decisions depend on affect, information, incentives and costs; observed actions need not map deterministically from affect.
+3. Population: inheritance, variation, demographic processes, learning and cultural transmission change distributions; expose agents to sampled population characteristics rather than a fixed species-wide norm.
+4. Macroevolution: explicit demographic histories, environmental variation, persistence and lineage-level sampling. Avoid inferring extinction from individual fitness alone.
+
+Genetic, individual-learning and cultural updates operate on separate clocks. Context may be endogenous where behaviour changes exposures; exogenous ecological variation and stochasticity must also be represented.
+
+### Dynamics and comparisons
+
+For a differentiable deterministic reduction, local stability at an equilibrium can be investigated using the block Jacobian J = [[Phi_P, Phi_E], [Psi_P, Psi_E]]. A stable discrete-time equilibrium requires all eigenvalues to have modulus less than one (in the linearized, hyperbolic case). Off-diagonal blocks represent cross-dependence. Their presence does not establish biological feedback; estimate or justify them independently. Stochastic, nonlinear and demographic models require separate analyses.
+
+Compare the coupled model with fixed expectations, learning-only, conventional preference–trait coevolution, frequency-dependent selection, and gene–culture models. Distinguish lack of fit from non-identifiability; test held-out predictions and ablations. A null or destabilizing coupling must be possible.
+
+## Decision-making under uncertainty
+
+A simple binary risk-decision model compares expected costs of a false alarm versus a missed event. Under zero cost for correct decisions and calibrated posterior probability q, the lower expected-cost cautious action is selected when q exceeds C_FP/(C_FP+C_FN). This is a generic signal-detection result, not specific evidence for MESH. Define costs and ecological outcomes independently; subjective unfamiliarity is not a risk estimate. Include benefits of interaction, uncertainty and other response options as appropriate.
+
+## MESH-UV: two-dimensional response surface
+
+The earlier one-dimensional model becomes a specialized application. Independently define resemblance x, discrepancy d relative to an observer's learned category and context c, baseline affinity F, and evaluation-channel activations R_j. A candidate descriptive surface is
+
+```math
+A(x,d,c)=F(x,c)-\sum_j k_j R_j(x,c) D_j(d,c).
+```
+
+Here j indexes independently defined reproductive, social, threat and perceptual channels; coefficients are not empirical estimates. A single reproductive channel recovers the earlier candidate. Different stimulus paths d(x) may produce different curves; a valley is not mathematically guaranteed. Explicit activation functions can describe a valley but are not independent evidence that it evolved. An emergent model must not encode the target curve in its reward, stimuli or fitness.
+
+## Preserved earlier MESH-UV mathematical notes
+
+### Original formulation
 
 No equation in this document is validated or finalized.
 

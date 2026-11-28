@@ -1,3 +1,5 @@
+> **Application manuscript:** This preserved MESH-UV draft is now a specialized application of [MESH](mesh-foundations.md), not the primary statement of the general framework. Read [expanded MESH-UV notes](../research/mesh-uv.md) for the revised threshold model and research priorities. This draft requires later integration and author review before submission.
+
 # The Multilevel Evolutionary Selection Hypothesis of the Uncanny Valley: A Framework for Aversive Behaviour, Phenotypic Selection, and Lineage Persistence
 
 **Working theoretical manuscript — not peer reviewed.** Author and affiliation to be confirmed. Maintainer: SamsDevForge. This draft incorporates original research observations and provisional AI-assisted formalizations. No original data or verified simulations.

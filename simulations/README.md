@@ -1,4 +1,30 @@
-# Computational research plan
+# MESH computational research plan
+
+Implementation pending. The general framework must have independently testable outcomes even if no uncanny valley emerges.
+
+## Foundational work packages
+
+| Package | Question |
+| --- | --- |
+| F1. Evaluation and learning | Can measurable affective evaluation and context-conditioned expectations predict abstract decisions? |
+| F2. Coupled population dynamics | Does explicit reciprocal expectation–population coupling add predictive value beyond conventional preference–trait coevolution and frequency-dependent models? |
+| F3. Timescale separation | Can learning, cultural transmission and heritable change be distinguished? |
+| F4. Demographic persistence | Does independently specified feedback contribute to persistence after controlling for ecological and demographic conditions? |
+| UV. Application | Do evolved or learned evaluators generate a nonlinear response surface on independent synthetic stimuli? |
+
+Use abstract nonhuman agents and neutral synthetic features. Do not implement historical violence against people, optimize exclusion, or represent human syndromes as undesirable targets. The historical proposition is a descriptive research question.
+
+## Matched baselines and ablations
+
+Include static and learned expectations, ordinary ecological selection, existing reciprocal preference–trait models, frequency-dependent preferences, gene–culture models, and perceptual-only models. Freeze or sever individual feedback channels under matched conditions. Include direct-selection vs indirect-emergence comparisons without rewarding the target uncanny curve. Distinguish held-out prediction from in-sample fit. Use independent cue measures and ecological outcomes; do not assign harmfulness from rarity. Compare both beneficial and costly effects of cooperation, variability and avoidance.
+
+For MESH-UV use independent resemblance and discrepancy variables and independently measured contextual relevance; evaluate multiple stimulus paths, not only paths designed to produce a dip. A failure to find a dip does not settle the foundational tests.
+
+Predeclare outcomes per pillar, model complexity comparison, stopping rules and uncertainty. No implementation or parameters are finalized.
+
+## Preserved original A–D application plan
+
+### Earlier simulation plan
 
 Implementation intentionally pending. This document defines scientific questions and safeguards, not a validated model.
 

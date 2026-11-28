@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "Please cite this working research repository with its exact commit or release. It is not a peer-reviewed publication."
-title: "The Multilevel Evolutionary Selection Hypothesis of the Uncanny Valley: A Framework for Aversive Behaviour, Phenotypic Selection, and Lineage Persistence"
+title: "The Multilevel Evolutionary Selection Hypothesis: A Framework for Affective Evaluation, Phenotypic Evolution, and Lineage Persistence"
 type: software
 authors:
   - name: "SamsDevForge"
 repository-code: "https://github.com/SamsDevForge/MESH-UV"
 url: "https://github.com/SamsDevForge/MESH-UV"
-abstract: "A theoretical and computational research project on the evolutionary origins of uncanny aversion, phenotypic selection, and lineage persistence. Hypotheses and simulations are under development."
+abstract: "A proposed theoretical and computational framework for reciprocal dynamics between affective evaluation, behaviour, phenotypic evolution and lineage persistence. MESH-UV is a specialized application. Research is under development."
 keywords:
   - uncanny valley
   - evolutionary biology

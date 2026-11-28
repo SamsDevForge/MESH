@@ -1,35 +1,48 @@
-# MESH-UV
+# MESH — Multilevel Evolutionary Selection Hypothesis
 
-A theoretical and computational investigation into the evolutionary origins of the uncanny valley, integrating aversive behaviour, phenotypic selection, reproductive preferences, and lineage persistence through mathematical modelling and evolutionary simulations.
+**The Multilevel Evolutionary Selection Hypothesis: A Framework for Affective Evaluation, Phenotypic Evolution, and Lineage Persistence**
 
-**Full title:** The Multilevel Evolutionary Selection Hypothesis of the Uncanny Valley: A Framework for Aversive Behaviour, Phenotypic Selection, and Lineage Persistence
+A standalone theoretical and computational research framework investigating how affective evaluation shapes behavioural decisions and evolutionary trajectories, and how those outcomes reciprocally shape evaluation itself.
 
-**Status:** Working hypothesis and theoretical manuscript draft. Not peer reviewed. No verified computational or empirical results yet.
+**MESH-UV**, the uncanny valley application, is the motivating observation and a principal test case, not the scope or prerequisite of MESH. The repository retains its original name for continuity.
 
-## Research question
+**Status:** Proposed framework; no validated computational or empirical results; not peer reviewed.
 
-Could uncanny aversion have emerged gradually through interacting evolutionary pressures on survival, reproductive preferences and social behaviour, with feedback between perception and phenotypic distributions and potential consequences for the persistence of populations and lineages?
+## Fundamental research question
 
-Sexual selection is one component of MESH-UV, not its overarching explanation. The proposed reproductive evaluation threshold may help explain why affinity initially rises with conspecific resemblance and subsequently dips.
+How do affective evaluation mechanisms mediate behavioural decisions, phenotypic distributions and evolutionary trajectories, and how do the consequences of those decisions reciprocally shape the mechanisms?
 
-## Documentation
+## Six foundational pillars
+
+1. Evolutionary emergence of affective evaluation.
+2. Behaviour as a mediator of selection.
+3. Affective influence on phenotypic evolution.
+4. Reciprocal evolution of perception and phenotype — the central proposed coupling.
+5. Population and lineage persistence.
+6. Emergent perceptual and behavioural phenomena, including the uncanny valley.
+
+## Research documents
 
 | Document | Purpose |
 | --- | --- |
-| [Original observations](research/original-observations.md) | Author's reasoning, preserved separately from proposed formalizations |
-| [Integrated research context](research/research-context.md) | Full working framework, status and unresolved questions |
-| [Mathematical framework](research/mathematical-framework.md) | Provisional equations and emergence criteria |
-| [Literature review](research/literature-review.md) | Prior research, competing accounts and novelty questions |
-| [Theoretical manuscript](paper/manuscript.md) | Working hypothesis paper, pending review and results |
-| [Simulation research plan](simulations/README.md) | Experiments, controls, measurements and reproducibility |
-| [Results](results/README.md) | Results policy; no validated results currently |
+| [Foundational MESH framework](research/mesh-framework.md) | Central proposition, six pillars, theoretical positioning and falsifiability |
+| [Foundational manuscript](paper/mesh-foundations.md) | Primary theoretical paper, draft |
+| [Reciprocal mathematical framework](research/mathematical-framework.md) | General dynamics and specialized MESH-UV affinity model |
+| [MESH-UV application](research/mesh-uv.md) | Expanded evolutionary pathway, thresholds and nonlinear response |
+| [Original observations](research/original-observations.md) | Original reasoning, preserved |
+| [Integrated research context](research/research-context.md) | Prior MESH-UV context and revised hierarchy |
+| [Literature review](research/literature-review.md) | Prior art and competing explanations |
+| [MESH-UV manuscript](paper/manuscript.md) | Original application-focused draft |
+| [Simulation plan](simulations/README.md) | Standalone and application-level tests |
+| [Publication roadmap](paper/README.md) | Proposed research outputs |
+| [Results](results/README.md) | No verified outputs yet |
 
-## Research principles
+MESH is not a claim of replacing evolutionary theory. It must demonstrate explanatory or predictive value beyond existing selection, preference–trait coevolution, niche construction, gene–culture coevolution and learning models. The uncanny valley subhypothesis may fail without invalidating independently tested foundational propositions.
 
-The hypothesis concerns historical processes, not the moral worth or biological value of people. Uncommon phenotypes and disabilities are not reliable indicators of genetic disadvantage or danger. Exclusion can reduce cooperation, diversity and population persistence. Proposed models must permit contrary outcomes and use abstract nonhuman organisms, without targeting real human conditions or groups.
+The framework concerns descriptive evolutionary processes, not human worth or the desirability of traits. Uncommon appearance and disability are not evidence of danger or genetic inferiority. Research uses abstract nonhuman models, permits adaptive, neutral and maladaptive outcomes, and does not advocate exclusion or violence.
 
 ## Licensing and citation
 
-Original research materials: **CC BY 4.0**. Software: **Apache-2.0**. See [LICENSE](LICENSE) for exact scope and full license texts. Third-party works retain their own rights. Cite the project using [CITATION.cff](CITATION.cff) and an exact commit or release. No DOI has yet been registered.
+Research and documentation: CC BY 4.0. Software: Apache-2.0. See [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff). Existing license scopes are unchanged. No DOI registered.
 
-Project maintained by [SamsDevForge](https://github.com/SamsDevForge). Generative AI assisted in documentation and manuscript drafting; claims, references and authorship metadata require author review.
+Maintained by [SamsDevForge](https://github.com/SamsDevForge). AI assisted in drafting and organization; scientific claims, authorship and references require author review.

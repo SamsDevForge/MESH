@@ -1,3 +1,5 @@
+> **Scope update:** This document preserves the integrated MESH-UV context. The broader [MESH framework](mesh-framework.md) now supplies the primary research hierarchy. The uncanny valley is an application; new proposals extend rather than replace the original observations. See [expanded MESH-UV application](mesh-uv.md) for threshold, uncertainty and context-dependent models.
+
 # Integrated research context
 
 **Working title:** The Multilevel Evolutionary Selection Hypothesis of the Uncanny Valley: A Framework for Aversive Behaviour, Phenotypic Selection, and Lineage Persistence (MESH-UV).

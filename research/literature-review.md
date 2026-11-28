@@ -27,3 +27,26 @@ Does existing work already integrate reproductive and threat responses with soci
 Search terms: uncanny valley evolutionary origins, mate selection, reproductive evaluation, threat avoidance, koinophilia, phenotypic frequency-dependent preference, perceptual mismatch, configural processing, comparative uncanny response, species sorting, extinction and survivorship bias. Record search databases, dates, search strings and screening decisions.
 
 Do not claim an unprecedented theory, historical elimination, or adaptive benefit without evidence.
+
+
+## Additional foundations for standalone MESH and expanded MESH-UV
+
+The following works have been identified in a targeted public literature search; the review is still non-systematic.
+
+| Source | Relevance and limits |
+| --- | --- |
+| Tinbergen (1963), [On aims and methods of Ethology](https://doi.org/10.1111/j.1439-0310.1963.tb01161.x) | Mechanism, development, adaptive function and evolutionary history |
+| Nesse (2005), [Natural selection and the regulation of defenses](https://doi.org/10.1016/j.evolhumbehav.2004.08.002) | Signal detection and unequal error costs; not evidence specific to uncanniness |
+| Laland, Matthews & Feldman (2016), [An introduction to niche construction theory](https://doi.org/10.1007/s10682-016-9821-z) | Reciprocal modification of selection environments is established prior art |
+| Laland and colleagues (2001), [Cultural niche construction and human evolution](https://pubmed.ncbi.nlm.nih.gov/29280584/) | Cultural feedback and distinct evolutionary timescales |
+| [The evolution of phenotypes and genetic parameters under preferential mating](https://doi.org/10.1002/ece3.1130) | Preference–trait genetic correlations; compare with Fisher/Lande models |
+| [Evolution of frequency-dependent mate choice: keeping up with fashion trends](https://pmc.ncbi.nlm.nih.gov/articles/PMC2176183/) | Existing eco-genetic feedback in mate preferences |
+| [Frequency-dependent selection and the evolution of assortative mating](https://pubmed.ncbi.nlm.nih.gov/18660541/) | Existing models of preference, assortment and divergence |
+| Laue (2017), [Familiar and Strange: Gender, Sex, and Love in the Uncanny Valley](https://www.mdpi.com/2414-4088/1/1/2) | Prior reproductive-appraisal account; not evidence that the proposed threshold is novel |
+| Lewkowicz & Ghazanfar (2012), [The development of the uncanny valley in infants](https://doi.org/10.1002/dev.20583) | Development and visual preference; not a direct measure of sexual appraisal |
+| Diel & Lewis (2022), [The deviation-from-familiarity effect](https://doi.org/10.1371/journal.pone.0273861) | Experimental expertise effects with novel artificial objects; competing perceptual account |
+| [Rethinking the uncanny valley as a moderated linear function](https://www.sciencedirect.com/science/article/pii/S0747563224001225) | Specialization-dependent distortion effects may outperform a conventional valley model |
+
+Prioritize original Fisher/Lande/Kirkpatrick preference–trait models, indirect genetic effects, social selection, eco-evolutionary feedback, gene–culture coevolution, niche construction, and frequency-dependent learning in the comprehensive review. Earlier references and citations remain subject to author verification; the Laue and infant/expertise entries above resolve previously unspecified citations.
+
+**Novelty criterion:** MESH must show an independently operationalized affective and perceptual-expectation coupling with incremental predictive or explanatory value over these established models. No claim of a new foundational law follows from terminology or from juxtaposing existing mechanisms.
