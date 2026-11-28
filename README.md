@@ -45,7 +45,7 @@ The central question is whether explicitly modelling this reciprocal coupling yi
 
 ## Research status
 
-The foundational manuscript, reduced mathematical model, conceptual figures, and experiment protocols are documented. The synthetic studies verify MESH-R1, compare P04 with rivals on unseen interventions, and test lag, lineage persistence, and nonlinear affinity. Manuscript integration, empirical validation, and independent review are pending. [Simulation studies](simulations/README.md) · [Results index](results/README.md)
+Both working manuscripts integrate the audited simulation findings. The studies verify MESH-R1, compare P04 with rivals on unseen synthetic interventions, and test lag, lineage persistence, and nonlinear affinity. Empirical validation, independent review, and academic author metadata remain open. [Computational audit](research-notes/computational-audit.md) · [Results index](results/README.md)
 
 ## Citation and licensing
 

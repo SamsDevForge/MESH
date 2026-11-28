@@ -2,11 +2,11 @@
 title: "MESH-UV: Affective Evaluation Thresholds and the Uncanny Valley"
 author: "SamsDevForge (academic author metadata pending)"
 abstract: |
-  The uncanny valley is investigated as a specialized application of MESH. A candidate explanation separates resemblance, context-conditioned discrepancy, familiarity and appraisal relevance. Increasing relevance may alter the weighting of discrepancies and generate a nonlinear affinity response. We compare reproductive appraisal with perceptual and developmental accounts and outline independently testable predictions. No empirical or computational validation is presented.
+  We study nonlinear affinity as a specialized application of MESH using synthetic evaluators frozen before testing on independently varied resemblance, discrepancy, familiarity, and task context. Perceptual mismatch and appraisal each met a joint rise, dip, and recovery criterion on the same two of 24 tested path orders in both contexts. Task-specific compatibility improved held-out prediction in a synthetic replication task. The results show how path selection and perceptual discrepancy can generate valleys in this model. Human reproductive appraisal remains an empirical question.
 bibliography: ../../literature/references.bib
 ---
 
-*Working theoretical manuscript; not peer reviewed. No original verified results.*
+*Working manuscript with audited exploratory simulation results. Independent review is pending.*
 
 # Introduction
 
@@ -40,13 +40,29 @@ Equations @eq-affinity and @eq-threshold can produce nonlinear patterns by const
 
 Reproductive appraisal is not sexual attraction or general recognition. Infant visual preference results [@lewkowicz2012] and expertise-dependent sensitivity to distortion [@diel2022; @diel2022expertise] challenge a strictly reproductive explanation. Independently vary resemblance, discrepancy, context and exposure. Test P06/H06.1 for a dip and recovery on held-out synthetic stimuli, and H06.2 for added explanatory value of independently measured reproductive relevance in appropriate adult contexts. Compare perceptual-only models and distinguish affinity, eeriness, disgust and attractiveness.
 
+# Held-out synthetic perception study
+
+## Design and criterion
+
+In EXP06.1, ten independent training runs learned category recognition from ordinary labeled shapes and evaluated tasks through stochastic geometric alignment and motion outcomes. Evaluation models were frozen before testing on 12 independent stimulus families. Within each family, the design crossed four resemblance values, four motion discrepancies, two familiarity conditions, and two task contexts. A replication task added an independently measured compatibility gate. Synthetic affinity is predicted task success minus a fixed engagement cost of 0.30.
+
+Before scoring test families, discovery-panel variability set a minimum contrast of 0.0221. A qualifying path had to exceed this threshold on the lower simultaneous confidence limits for all three contrasts: an initial rise, a central dip, and recovery. Resampling used separate axes for independent training runs and stimulus families. The study evaluated the complete set of 24 discrepancy orders and additional fixed-resemblance, fixed-discrepancy and constant-stimulus controls. The explicit manuscript formula served as an illustrative comparison with its own scale. [Extension protocol](../../simulations/protocols/milestone5.md)
+
+## Results
+
+Perceptual mismatch and appraisal met the joint criterion on the same two of 24 variable-discrepancy paths in both tasks. The category-only model and the constant-stimulus control yielded no qualifying paths. Figure @fig-held-out-affinity shows one qualifying ordinary-task path and a fixed-discrepancy control. In this design the placement of discrepancy along the resemblance path determined whether the learned predictions rose monotonically or dipped and recovered.
+
+![Audited held-out ordinary-task results. At left, discrepancy levels follow the qualifying order 2, 1, 4, 3 as resemblance increases. At right, discrepancy stays fixed at 0.375. Affinity is predicted task success minus a constant engagement cost. Confidence limits and all paths appear in the result bundle.](../../figures/generated/12-held-out-affinity.pdf){#fig-held-out-affinity width=93%}
+
+Adding the compatibility term reduced mean held-out log loss by 0.0301 in the synthetic replication task (95% interval 0.0235 to 0.0368). In the ordinary task, the gain was close to zero (-0.00008, with interval -0.00035 to 0.00020). The compatibility readout improved prediction when the task included a corresponding gate, while the perceptual mismatch model already produced both qualifying valleys.
+
 # Limitations and conclusion
 
-The proposed mechanism may be a by-product, directly evolved, learned or absent. A descriptive curve is not a historical explanation. Failure to improve upon perceptual alternatives weakens MESH-UV without automatically invalidating independently tested MESH propositions. See the [foundational manuscript](../mesh-foundations/index.qmd) for general ethical scope and the [expanded notes](../../applications/mesh-uv/README.md) for historical context.
+The experiment establishes computational sufficiency for path-dependent nonlinear responses in a synthetic task. It uses constructed outcomes and operationalizes affinity as an expected outcome net of cost. Human affinity, eeriness, attractiveness, and reproductive appraisal require independent measures. EXP06.2 remains an empirical question for an appropriate adult research design. The [foundational manuscript](../mesh-foundations/index.qmd) covers general ethical scope and the [application notes](../../applications/mesh-uv/README.md) preserve the historical context.
 
 # Declarations
 
-No original results. Academic author details and funding/conflicts pending confirmation. AI assisted drafting; author review required.
+The reported observations are synthetic. Source revisions, checksums, and the reconstruction procedure are recorded in the [computational audit](../../research-notes/computational-audit.md). Academic author details, funding, conflicts, and author review remain pending. AI assisted drafting.
 
 # References
 

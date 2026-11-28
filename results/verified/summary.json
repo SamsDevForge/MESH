@@ -1,0 +1,673 @@
+{
+  "results": {
+    "components": {
+      "incentives_only": {
+        "ci95_high": 0.00021530025890556536,
+        "ci95_low": -0.0002408413544987647,
+        "mean": -1.277054779659966e-05
+      },
+      "redundant_score": {
+        "ci95_high": 9.388845631483166e-05,
+        "ci95_low": -0.00011690869779624381,
+        "mean": -1.1510120740706084e-05
+      },
+      "reversal_link": {
+        "ci95_high": 0.06943297673658702,
+        "ci95_low": 0.015983689930079658,
+        "mean": 0.04270833333333334
+      },
+      "trajectory_gain": {
+        "ci95_high": 9.697493614046508e-05,
+        "ci95_low": -4.533091755876402e-05,
+        "mean": 2.582200929085053e-05
+      },
+      "variable_evaluation": {
+        "ci95_high": 0.021747618167020647,
+        "ci95_low": 0.0156823857499024,
+        "mean": 0.018715001958461524
+      }
+    },
+    "exp04.1": {
+      "enabled_post": {
+        "blocks": 20.0,
+        "ci95_high": 1.3234663863335971,
+        "ci95_low": 1.2565591305879111,
+        "mean": 1.2900127584607541
+      },
+      "enabled_washout": {
+        "blocks": 20.0,
+        "ci95_high": 0.22204081432258202,
+        "ci95_low": 0.2108156395064559,
+        "mean": 0.21642822691451896
+      },
+      "frozen_post": {
+        "blocks": 20.0,
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      },
+      "frozen_washout": {
+        "blocks": 20.0,
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0
+      }
+    },
+    "exp04.2": {
+      "milestone4": {
+        "measurement_profiles": {
+          "0.015": {
+            "gain_over_frequency": {
+              "ci95_high": 0.10602382271973164,
+              "ci95_low": 0.08539324585633652,
+              "mean_reciprocal_gain": 0.09568861589510937
+            },
+            "preference_trait": {
+              "sole_wins": 1,
+              "worlds": 120
+            },
+            "reciprocal": {
+              "sole_wins": 98,
+              "worlds": 120
+            },
+            "shared_context": {
+              "sole_wins": 11,
+              "worlds": 120
+            }
+          },
+          "0.1": {
+            "gain_over_frequency": {
+              "ci95_high": 0.08158940654739134,
+              "ci95_low": 0.0623442435736712,
+              "mean_reciprocal_gain": 0.0715143927202068
+            },
+            "preference_trait": {
+              "sole_wins": 4,
+              "worlds": 120
+            },
+            "reciprocal": {
+              "sole_wins": 96,
+              "worlds": 120
+            },
+            "shared_context": {
+              "sole_wins": 15,
+              "worlds": 120
+            }
+          }
+        },
+        "settings": {
+          "agents": 160,
+          "bootstrap_draws": 1200,
+          "discovery_worlds_per_family": 12,
+          "encounters": 5,
+          "exposure_sample": 100,
+          "generator_evaluation": 3.2,
+          "horizon": 12,
+          "mutation_rate": 0.01,
+          "near_tie_mse": 0.0001,
+          "probe_fit_weight": 0.3,
+          "probe_noise": [
+            0.015,
+            0.1
+          ],
+          "refinement_budget": 100,
+          "score_horizons": [
+            1,
+            3,
+            6,
+            12
+          ],
+          "search_points": 36,
+          "seed": 4040,
+          "test_worlds_per_family": 24
+        }
+      },
+      "milestone4-budget": {
+        "measurement_profiles": {
+          "0.015": {
+            "gain_over_frequency": {
+              "ci95_high": 0.10604905133528938,
+              "ci95_low": 0.08532787806110477,
+              "mean_reciprocal_gain": 0.09570467456534537
+            },
+            "preference_trait": {
+              "sole_wins": 0,
+              "worlds": 120
+            },
+            "reciprocal": {
+              "sole_wins": 98,
+              "worlds": 120
+            },
+            "shared_context": {
+              "sole_wins": 11,
+              "worlds": 120
+            }
+          },
+          "0.1": {
+            "gain_over_frequency": {
+              "ci95_high": 0.08154253790670801,
+              "ci95_low": 0.06238879229952263,
+              "mean_reciprocal_gain": 0.07151753653803494
+            },
+            "preference_trait": {
+              "sole_wins": 4,
+              "worlds": 120
+            },
+            "reciprocal": {
+              "sole_wins": 95,
+              "worlds": 120
+            },
+            "shared_context": {
+              "sole_wins": 16,
+              "worlds": 120
+            }
+          }
+        },
+        "settings": {
+          "agents": 160,
+          "bootstrap_draws": 1200,
+          "discovery_worlds_per_family": 12,
+          "encounters": 5,
+          "exposure_sample": 100,
+          "generator_evaluation": 3.2,
+          "horizon": 12,
+          "mutation_rate": 0.01,
+          "near_tie_mse": 0.0001,
+          "probe_fit_weight": 0.3,
+          "probe_noise": [
+            0.015,
+            0.1
+          ],
+          "refinement_budget": 320,
+          "score_horizons": [
+            1,
+            3,
+            6,
+            12
+          ],
+          "search_points": 36,
+          "seed": 4040,
+          "test_worlds_per_family": 24
+        }
+      },
+      "milestone4-weak": {
+        "measurement_profiles": {
+          "0.015": {
+            "gain_over_frequency": {
+              "ci95_high": 0.00261342092063882,
+              "ci95_low": 0.0005885956889874838,
+              "mean_reciprocal_gain": 0.0016083363830489551
+            },
+            "preference_trait": {
+              "sole_wins": 0,
+              "worlds": 120
+            },
+            "reciprocal": {
+              "sole_wins": 32,
+              "worlds": 120
+            },
+            "shared_context": {
+              "sole_wins": 11,
+              "worlds": 120
+            }
+          },
+          "0.1": {
+            "gain_over_frequency": {
+              "ci95_high": 0.001838547282858769,
+              "ci95_low": 0.000615517800160239,
+              "mean_reciprocal_gain": 0.0012072961531636875
+            },
+            "preference_trait": {
+              "sole_wins": 4,
+              "worlds": 120
+            },
+            "reciprocal": {
+              "sole_wins": 39,
+              "worlds": 120
+            },
+            "shared_context": {
+              "sole_wins": 16,
+              "worlds": 120
+            }
+          }
+        },
+        "settings": {
+          "agents": 160,
+          "bootstrap_draws": 1200,
+          "discovery_worlds_per_family": 12,
+          "encounters": 5,
+          "exposure_sample": 100,
+          "generator_evaluation": 0.45,
+          "horizon": 12,
+          "mutation_rate": 0.01,
+          "near_tie_mse": 0.0001,
+          "probe_fit_weight": 0.3,
+          "probe_noise": [
+            0.015,
+            0.1
+          ],
+          "refinement_budget": 320,
+          "score_horizons": [
+            1,
+            3,
+            6,
+            12
+          ],
+          "search_points": 36,
+          "seed": 4040,
+          "test_worlds_per_family": 24
+        }
+      }
+    },
+    "exp05.1": {
+      "benefit": {
+        "ci95_high": 4.056562499999998,
+        "ci95_low": 0.53125,
+        "rmst_difference": 2.225,
+        "worlds": 160.0
+      },
+      "cost": {
+        "ci95_high": -3.531093750000001,
+        "ci95_low": -8.02515625,
+        "rmst_difference": -5.69375,
+        "worlds": 160.0
+      },
+      "neutral": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "rmst_difference": 0.0,
+        "worlds": 160.0
+      }
+    },
+    "exp06.1": {
+      "appraisal_vs_mismatch": {
+        "0": {
+          "ci95_high": 0.00020018010742822677,
+          "ci95_low": -0.0003517894585434963,
+          "mean_appraisal_gain": -8.418617935967709e-05
+        },
+        "1": {
+          "ci95_high": 0.036763394410020196,
+          "ci95_low": 0.023493641788380086,
+          "mean_appraisal_gain": 0.03005395341984916
+        }
+      },
+      "figure_paths": {
+        "appraisal_0_factorial_2143": {
+          "affinity1": -0.03751384850759402,
+          "affinity2": 0.11941018898566723,
+          "affinity3": 0.0017141049697617851,
+          "affinity4": 0.17087734894095416,
+          "d1": 0.375,
+          "d2": 0.125,
+          "d3": 0.875,
+          "d4": 0.625,
+          "x1": 0.125,
+          "x2": 0.375,
+          "x3": 0.625,
+          "x4": 0.875
+        },
+        "appraisal_0_resemblance_only_2": {
+          "affinity1": -0.03751384850759402,
+          "affinity2": 0.015042723328226293,
+          "affinity3": 0.21402391597242185,
+          "affinity4": 0.2825167041888244,
+          "d1": 0.375,
+          "d2": 0.375,
+          "d3": 0.375,
+          "d4": 0.375,
+          "x1": 0.125,
+          "x2": 0.375,
+          "x3": 0.625,
+          "x4": 0.875
+        },
+        "appraisal_1_factorial_2143": {
+          "affinity1": -0.1735846282088633,
+          "affinity2": -0.06594113549342848,
+          "affinity3": -0.1405920654930643,
+          "affinity4": -0.03553014970088748,
+          "d1": 0.375,
+          "d2": 0.125,
+          "d3": 0.875,
+          "d4": 0.625,
+          "x1": 0.125,
+          "x2": 0.375,
+          "x3": 0.625,
+          "x4": 0.875
+        },
+        "appraisal_1_resemblance_only_2": {
+          "affinity1": -0.1735846282088633,
+          "affinity2": -0.1434851773385297,
+          "affinity3": -0.004681422753947528,
+          "affinity4": 0.04919877618934717,
+          "d1": 0.375,
+          "d2": 0.375,
+          "d3": 0.375,
+          "d4": 0.375,
+          "x1": 0.125,
+          "x2": 0.375,
+          "x3": 0.625,
+          "x4": 0.875
+        },
+        "mismatch_0_factorial_2143": {
+          "affinity1": -0.034510489339691384,
+          "affinity2": 0.11832097984437845,
+          "affinity3": 0.004548306723313489,
+          "affinity4": 0.16921230622952757,
+          "d1": 0.375,
+          "d2": 0.125,
+          "d3": 0.875,
+          "d4": 0.625,
+          "x1": 0.125,
+          "x2": 0.375,
+          "x3": 0.625,
+          "x4": 0.875
+        },
+        "mismatch_0_resemblance_only_2": {
+          "affinity1": -0.034510489339691384,
+          "affinity2": 0.016898775728588698,
+          "affinity3": 0.2109151619521793,
+          "affinity4": 0.27767420033106754,
+          "d1": 0.375,
+          "d2": 0.375,
+          "d3": 0.375,
+          "d4": 0.375,
+          "x1": 0.125,
+          "x2": 0.375,
+          "x3": 0.625,
+          "x4": 0.875
+        },
+        "mismatch_1_factorial_2143": {
+          "affinity1": -0.17330041485137546,
+          "affinity2": -0.07408219502039823,
+          "affinity3": -0.14874399085664916,
+          "affinity4": -0.03582557030992075,
+          "d1": 0.375,
+          "d2": 0.125,
+          "d3": 0.875,
+          "d4": 0.625,
+          "x1": 0.125,
+          "x2": 0.375,
+          "x3": 0.625,
+          "x4": 0.875
+        },
+        "mismatch_1_resemblance_only_2": {
+          "affinity1": -0.17330041485137546,
+          "affinity2": -0.13755398393404752,
+          "affinity3": -0.0020641026963641967,
+          "affinity4": 0.05689184776890737,
+          "d1": 0.375,
+          "d2": 0.375,
+          "d3": 0.375,
+          "d4": 0.375,
+          "x1": 0.125,
+          "x2": 0.375,
+          "x3": 0.625,
+          "x4": 0.875
+        }
+      },
+      "qualified": {
+        "appraisal_0": [
+          "factorial_2143",
+          "factorial_3142"
+        ],
+        "appraisal_1": [
+          "factorial_2143",
+          "factorial_3142"
+        ],
+        "mismatch_0": [
+          "factorial_2143",
+          "factorial_3142"
+        ],
+        "mismatch_1": [
+          "factorial_2143",
+          "factorial_3142"
+        ],
+        "monotonic_0": [],
+        "monotonic_1": []
+      },
+      "threshold": 0.022097464799148304
+    },
+    "lag": {
+      "positive_0.08": {
+        "distinct_stable_branches": false,
+        "gap": 2.0267486577907334e-09,
+        "settling": 86
+      },
+      "positive_0.45": {
+        "distinct_stable_branches": false,
+        "gap": 4.996003610813204e-16,
+        "settling": 38
+      },
+      "strong_positive_0.45": {
+        "distinct_stable_branches": true,
+        "gap": 0.8585596366401109,
+        "settling": null
+      }
+    },
+    "s0": {
+      "grid_rows": 8450,
+      "max_spectral_error": 6.8833827526759706e-15
+    }
+  },
+  "runs": {
+    "exp04.1-pilot": {
+      "python": "3.12.14",
+      "sha256": {
+        "census.csv": "a1bf24b9ca0a78a83c77852a529a5b9f68e3dd7fa74d9ce6953348fb77a29839",
+        "configuration.json": "4d8d7c999005e1ee91c05258afadf1797f947cced12c6e507df100944a525756",
+        "encounters.csv": "8815a7aafcb55a3172050b51d077158ca2b4621b8b04873d6caf1b270b18a461",
+        "neutral-moments.csv": "f5baaa7f08e4fd36b85ed2dc80b1841dc4a2ed733e2078372481e67dde017afd",
+        "neutral-replicates.csv": "24849b68d3f3e7254e704b417a350924671ba5b28f37f3886b374da1bc58244a",
+        "offspring.csv": "20d7e9fcb9049dc973617387cc99dabc9e1b3d0bb182771621a5ab0598c9282a",
+        "paired-effects.csv": "f22373f840bbc65f3a8429b5fa4b6ffb2c8aa19fad1b2dadccdf40fe1433f566",
+        "pilot-summary.csv": "6a01a77e49800d37d0026d7f767a17755fe69a6cb172b23d9ede4d97bbc238e2",
+        "probes.csv": "97e9a43d5e3823965695779c6a9f193c5c08e116f039aafe74201fb5316bf718"
+      },
+      "source_commit": "1d770b96293f94a077668dd4efb998082d320f82",
+      "versions": {
+        "mesh-sim": "0.1.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3"
+      }
+    },
+    "milestone3": {
+      "python": "3.12.14",
+      "sha256": {
+        "comparator-checks.csv": "038ed20bfc318b9bc8c142396f48f00d1a9100dc5986741e713a853865c49972",
+        "configuration.json": "0040949c73dde36dba689f49be07cf6dae793107c1ae3497507eae0b85008aa8",
+        "exp04.2-directional-summary.csv": "67fd40611c3a5456dca5a14579e8e8403f9eefa306d8e6c8d79f41105a939553",
+        "exp04.2-directional-worlds.csv": "0f0537dabe4b6bd8cefaf73e933d451dfac640aaefdd465c142bc9b5b12a4891",
+        "s1-summary.csv": "6ec810be7599076c46d3810290fc6a324c445386869122a8ae91cce42012b3a8",
+        "s1-worlds.csv": "4c5549cf412bc69849b97ace71619a8855780c22e0a915b1c5c470421d0e83e3",
+        "s2-decisions.csv": "8202c009d9b18537bc238baad45a60f38fc026c669f93ea4645330558f46d3b2",
+        "s2-summary.csv": "b879ec6777f71c22246f27e3192246532515e4ff9daefc3db18b7d41b5e17da9",
+        "s2-worlds.csv": "a4b51e66e755efd155fa3d002169feace7cae37e379c1308ca6862d96d5263ae",
+        "s3-heldout-forecasts.csv": "76945a749ce76be1d92c8d0787b3dac4aba938b68404f0d18a81ecbc61557a33",
+        "s3-paired-gain.csv": "6405ee321bc7de399789f26e4994e7f428635258667b703862d67a8dab69366a",
+        "s3-summary.csv": "b8b1446f0c564556b84fd335074ba145e4849d4a15047043c9c5005c23a54bfe",
+        "s3-trajectories.csv": "c53abf4aa20b4cb361d7562f3d29e8c454f188d2301dafd41311ce55bc1d160b"
+      },
+      "source_commit": "4f101ae2c2465b26db00cc3694af8d8d9f81ca6c",
+      "versions": {
+        "mesh-sim": "0.1.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3"
+      }
+    },
+    "milestone4": {
+      "python": "3.12.14",
+      "sha256": {
+        "configuration.json": "42d8832fce515ca5caf6b02a6c3ea0c44d72545ad582ad3336d59398df28602e",
+        "exposure-pulse.pdf": "46c646153e3ad0a2efe3207ea66fd0cbcbcc58501c427a0041ac53af803b3835",
+        "exposure-pulse.png": "b99b1424f7cf68b404ca175c0c875833f4f8621d3e52225b666ed56fae9b266d",
+        "fits.csv": "b290b6159e2abca062663b8e6df41994fad0086944eb52185e8bbea860d70ba8",
+        "matched-pulse-summary.csv": "e546ae6716334bc93e7833d27c600547fa4e47d8bee06548a0ad6704457e5b5d",
+        "matched-pulse.csv": "f6053b528c49f4ed185d0844ab882bf695f791174fb592abc5b583912f6044b2",
+        "model-recovery.pdf": "e652838e5574055f86164ea2aaa89ce3c0a0683681f525b65f55c5ff0da84073",
+        "model-recovery.png": "4ca5c13a0f5f86f38a68d6c6a4f933888356883530fcf902bd9d050b568eb7db",
+        "observations.csv": "b96d940a641ed603b488f7a7337b03c546312f5da5572acb254f32e41c1d3bfb",
+        "paired-gains.csv": "d32f879bcdbcd1e1c431c12cd2da689e151fcf40bf08f9eb9f4561fedd8d30f0",
+        "predictions.csv": "b222ea0bd30bd969fe719e7f1bba2aa8d920effff29f112a9dea54351f05bf64",
+        "recovery.csv": "42bcb5ece5d7e92ba17200bf490d4fb2c3054c2298689c7dfaa30e508a49a7c9",
+        "score-matrix.csv": "a438dea7f6679f54ed45c76e091cffedaf32a4b65c0fd231f82bc9d1ca21153c",
+        "world-scores.csv": "a4aabb36cc81f010f3569656debf24330a91473d41c9852f8383b11001498748"
+      },
+      "source_commit": "e497bcc5364e2c8ec22bfe9a38765b25ba8e0802",
+      "versions": {
+        "matplotlib": "3.10.3",
+        "mesh-sim": "0.1.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3"
+      }
+    },
+    "milestone4-budget": {
+      "python": "3.12.14",
+      "sha256": {
+        "configuration.json": "e9f0d0fc20c2b702d30784361673de7bcb3879df6787bbb5c2b7000e39ab6ae6",
+        "exposure-pulse.pdf": "46c646153e3ad0a2efe3207ea66fd0cbcbcc58501c427a0041ac53af803b3835",
+        "exposure-pulse.png": "b99b1424f7cf68b404ca175c0c875833f4f8621d3e52225b666ed56fae9b266d",
+        "fits.csv": "3ab0907374c624391051890ee2739cc18e83d58dcfb6c89e7f493c0fdb662ba1",
+        "matched-pulse-summary.csv": "e546ae6716334bc93e7833d27c600547fa4e47d8bee06548a0ad6704457e5b5d",
+        "matched-pulse.csv": "f6053b528c49f4ed185d0844ab882bf695f791174fb592abc5b583912f6044b2",
+        "model-recovery.pdf": "98ac40e463ab8b9ed58d9bcb9218979771cf4713e5966b344f529f3c3522168f",
+        "model-recovery.png": "f4c73ff908227fc97710fc6e729d71fa3abe1487a81908606bb58a3096b1dadb",
+        "observations.csv": "b96d940a641ed603b488f7a7337b03c546312f5da5572acb254f32e41c1d3bfb",
+        "paired-gains.csv": "13f8a0e2ea12c5af6db405fd13ee21b99082a0bcc23b472eda6755bbaccae87a",
+        "predictions.csv": "f48cc849df95d5e69e445d9e82837755f8a04ce7c734e9640115a1d94c279942",
+        "recovery.csv": "91e21374a8f4db17d8a87e4a0c23bd6f556176a62064b890e1033a9f6af568ba",
+        "score-matrix.csv": "ffae296f7bcaa8817f3ea0d9cc3dbf3fc24efa806e6077791b3ec6de96d34be9",
+        "world-scores.csv": "beedd93741824da8c25485f52997bf84c873b42d10c0c09d82166dbbe4bc2274"
+      },
+      "source_commit": "e497bcc5364e2c8ec22bfe9a38765b25ba8e0802",
+      "versions": {
+        "matplotlib": "3.10.3",
+        "mesh-sim": "0.1.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3"
+      }
+    },
+    "milestone4-weak": {
+      "python": "3.12.14",
+      "sha256": {
+        "configuration.json": "40a556f81f94c888a9cb2ca28551de4f53461b82fb1eb24403e8e6b7b79d76e4",
+        "exposure-pulse.pdf": "4c230ce16bae8a7c7210048142d05efe385ea754da47a698db33b7db23637ef9",
+        "exposure-pulse.png": "9dca6392111ac6fc872f58f9803a08da8f29f7a15a2917568386861bfaad9d30",
+        "fits.csv": "e9d9277dbb68f948ddeb3a868c244f7f1e5479aeed9e028d3c222d4b0853e618",
+        "matched-pulse-summary.csv": "497f7a964fac1cd370fac5aae85c50198693ef2dfbd5e162f71b953e93e1efc1",
+        "matched-pulse.csv": "0065a5957ac59d35c2a16f7b3f1619f47e88dead3c7be1c993f74c7e26133bec",
+        "model-recovery.pdf": "e7bf65a3954bf8a4a128abb67e49c5a4d4978b83d79a8cd3b87396a3f6a02043",
+        "model-recovery.png": "d409d801a5b7051c12076acd933e7001cade03b09071171112d6b1a5732c2b19",
+        "observations.csv": "83923f28a85ad78a0ca0efe1ccff2f69aa762439d7cfcac3abc9757d659ae9be",
+        "paired-gains.csv": "d152c10251adad68cd1e46ed6d2288702e022920605017dc2240b9be01460413",
+        "predictions.csv": "d406edc5dd96a37dd52744a11416ca77a3524b679d0fbcfc6522bc2120e9bb66",
+        "recovery.csv": "bc991df4981ea041509e2c08a3241a517f0287fd23af9e377221597a7c21110f",
+        "score-matrix.csv": "025625f56e854ae360090469605edc459abbf2bc376c1a2cc9ce3905c33f0901",
+        "world-scores.csv": "15e7b38882d852b4ebd6f941109ba37aa00ca4a4d6c632e667a3ecb194a052a6"
+      },
+      "source_commit": "e497bcc5364e2c8ec22bfe9a38765b25ba8e0802",
+      "versions": {
+        "matplotlib": "3.10.3",
+        "mesh-sim": "0.1.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3"
+      }
+    },
+    "milestone5": {
+      "python": "3.12.14",
+      "sha256": {
+        "configuration.json": "595329cb2072cffc174dd3ccfe5c4ee81f62d7699a41d3e405cada3b2290993e",
+        "lag-basins.csv": "a2fa595a3f80442127fae8dac7090ed863235429cb39795a99c401e16321eab7",
+        "lag-cases.csv": "346164a95146b18ad9f82ab84d272ec846a33b46cd5f2eeb1768f8052eebb6c9",
+        "lag-finite-worlds.csv": "d01a7b0032702976a660d20e6dfea91b6073ee84066312557e5cae838df291c0",
+        "lag-reunion.pdf": "e4e7d83091ffa3c4f436328c164432ae30bf6bd93116aa110af365d6c1f34c9b",
+        "lag-reunion.png": "43437189d49d184c22481137ddfd9968475470df6eb38ac87abc20203c6f0c23",
+        "lag-trajectories.csv": "2750b5ae49bf0292382910c6d930f011f3b66dc1d2f4b4e7e0500176f6efe2c0",
+        "lineage-events.csv": "25becdbb99ae8869404389c97ca0a4c0551ccf04f033b7683350d0b6f69a6da7",
+        "lineage-outcomes.csv": "75ee7d4ebf326708cbb155823bc60663d338e11f0b690185d9dda5fa3f3de399",
+        "lineage-persistence.csv": "36a8587e8b77f1d3d1435915a25fe7fae125fdfe0ff1ee8449ad6ac046868884",
+        "lineage-rmst-contrasts.csv": "cfa13c285142773a52e582472dcc8069feddd323c27d11af283d825e5e3057e5",
+        "lineage-survival.csv": "3e08d7183faced42f344b1bf3b8d969c5dc2ad3b8a6043d6039135881a216f39",
+        "lineage-survival.pdf": "b1bdf2da52109db6c99b6be48b5e84f0435dac7d9260d1c95c7416bce2cf19d7",
+        "lineage-survival.png": "a9352948c7274776d1918dbc2157a3d8ae54fc496e8e28ca6a2c1f8e6edf94ca",
+        "perception-appraisal.csv": "ac4b3d81019128ff57fddea96cbcda7c2218ee6c9c9282b12aa15033f524acbf",
+        "perception-calibration.csv": "008473cca59b6e667542e2fd8db0cdd9de2848a4210f6892701f07def5f3b2dc",
+        "perception-heldout-loss.csv": "deb095b6cb4ffb441c6aa080e297b0fba77afe4dec10d4582e9717b81c24eb9c",
+        "perception-independence.csv": "2a12632977c20f7a774b973ffbaf727fc7a54cd8516996d34797450cc6cd1934",
+        "perception-paths.csv": "61a6b27db66c38d190b504b375eadf718f24cafcdc00b9a09c115b07d7342f8b",
+        "perception-stimuli.csv": "6795fd46dbc0b53829767c3339d71b51b201b2009837a055658e17092c3c0acc",
+        "perception-surfaces.csv": "fea19c1ac2469d667fa1804a851299d74f5db6325cd5eb60e81ad2bc9384ea7d",
+        "perception-surfaces.pdf": "c0ab269cdc7ef4c7bcbf8cb3e89fdb6a450f7326324baacbb769a7423135fb0d",
+        "perception-surfaces.png": "89da41af3bb5d86928db6c51a7b24f3fa51efb73cd19fe060c1a2f8d6c98791b",
+        "perception-training-fits.csv": "08b8e813a8eb243b3cb85d79805bd3b7b1f3183a476a1b7962cf6533cdbabbee",
+        "perception-viewer.html": "feefb98b8cea4332e7d1c61d52c1c97f9149ea8cc697ae222f9d7985e76223db"
+      },
+      "source_commit": "92cb3fe99164767bf5b7b3357c14b2f2e6d00b9f",
+      "versions": {
+        "matplotlib": "3.10.3",
+        "mesh-sim": "0.1.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3"
+      }
+    },
+    "s0-smoke": {
+      "python": "3.12.14",
+      "sha256": {
+        "comparisons.csv": "7a499eed808faa8ecb575fbd8c4b52e770968ca540818a735b31ab63b0feeabb",
+        "configuration.json": "5d00b907bc9f27870e850ab284cd3e42e7eb203b352f50609ea522db11e2d3a6",
+        "equilibria.csv": "54276afa8d4658f504e00c924a7db500b022b1c90c0d7f30a164d69cb1885a5b",
+        "figures/01-time-series.pdf": "44e2966ced8821487e4f85440385bad45d9ec5e9006296c9a1ec3a79746ae47c",
+        "figures/01-time-series.png": "5f2b238546cd1acd3a1c4a412083170732d93154af07bccbb417c0b28798244f",
+        "figures/02-phase-portraits.pdf": "52de275a944e7b9cbeae148c9d028facbd3fbd8fff77e48f325cb1ce13884325",
+        "figures/02-phase-portraits.png": "04dd22ca3bef6af78c7534afbc83f9884f91dec9e84353e80f8128a4c4147ec4",
+        "figures/03-equilibrium-branches.pdf": "32f1a0d34a847d5bd56e533e46771141313f4cf46300bd69cd23ce2e0d687c31",
+        "figures/03-equilibrium-branches.png": "9e6646bdf5181365e24316644467a728afcf1401562c56833ac824490db44b22",
+        "figures/04-stability.pdf": "7063a8c3a76f88f44d1e3d696a76eaeb6d9f50b6d91a94ddcffceef5c6ae09f4",
+        "figures/04-stability.png": "dbae5f4acfd2162c869404cf3f0b3096bfdaa12ea979558e65f40c743d09de81",
+        "figures/05-sensitivity.pdf": "8bf7cc9fe446d4cdb0f15595e236ad1439ad02107a1e53223e95940a95510ab5",
+        "figures/05-sensitivity.png": "10ce8f11e3c8368ad117cf7d457a1cf73d9586de617f70a049a8016bc9dee98a",
+        "figures/06-delay-response.pdf": "bb396b4830103b84d9505666005c6ecb398a1004d355a81c6a2b55cdd26eb53f",
+        "figures/06-delay-response.png": "9cf7733654e7707bfe10f9cdfc4da56cf1317758356fe8724b26a7c176de55fe",
+        "stability-sensitivity.csv": "06d84a6c10843d06602ffad32bddee23d36b61fca6924a81ca56579c0940dfca",
+        "trajectories.csv": "3f81a56939d070d916be3dda0dfb51137f3f7dab94853deca70b0c470e540648"
+      },
+      "source_commit": "9fd64ae62fe5aea7fe363f3a06d52c7001b477d0",
+      "versions": {
+        "matplotlib": "3.10.3",
+        "mesh-sim": "0.1.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3"
+      }
+    },
+    "s0-sweep": {
+      "python": "3.12.14",
+      "sha256": {
+        "comparisons.csv": "7a499eed808faa8ecb575fbd8c4b52e770968ca540818a735b31ab63b0feeabb",
+        "configuration.json": "48e0a9e0defdf5041b15b91e8ffc7c67e50731b3fa8d3d5c0d745c5b2f7b9f51",
+        "equilibria.csv": "a29d61696e7f3098cdf83ca9a62fbad2fc0bb18567b82cfd38bfb3187c66997d",
+        "figures/01-time-series.pdf": "44e2966ced8821487e4f85440385bad45d9ec5e9006296c9a1ec3a79746ae47c",
+        "figures/01-time-series.png": "5f2b238546cd1acd3a1c4a412083170732d93154af07bccbb417c0b28798244f",
+        "figures/02-phase-portraits.pdf": "52de275a944e7b9cbeae148c9d028facbd3fbd8fff77e48f325cb1ce13884325",
+        "figures/02-phase-portraits.png": "04dd22ca3bef6af78c7534afbc83f9884f91dec9e84353e80f8128a4c4147ec4",
+        "figures/03-equilibrium-branches.pdf": "53741e762195edce6c69f4ae4926a74518ad506b6ce735dd699f10cfb0381ec8",
+        "figures/03-equilibrium-branches.png": "35ad88d85622efdb9e6414f9c9e173ef2b333aeecfb1e6491981d48961bcd3bb",
+        "figures/04-stability.pdf": "e11060a72dcdad76884a6f0b723ddb0fba25a73789065c5b9f77de5acf16c542",
+        "figures/04-stability.png": "c1bc95adabb533f5fb17e1c5c661564d8864ca79a55db0970727aacc249ec8c9",
+        "figures/05-sensitivity.pdf": "9909f7cc80667e675cb270088c803502f7167afe1936f499cea58e58305a7ca2",
+        "figures/05-sensitivity.png": "43433ffc2be57f1c66c9268c19257944a2fd784ddd20c1d0dbd981a3da1b5fe1",
+        "figures/06-delay-response.pdf": "bb396b4830103b84d9505666005c6ecb398a1004d355a81c6a2b55cdd26eb53f",
+        "figures/06-delay-response.png": "9cf7733654e7707bfe10f9cdfc4da56cf1317758356fe8724b26a7c176de55fe",
+        "stability-sensitivity.csv": "5596e86b98e15288aab19d12b2924efc04e867f0deefc4f17aed835a95c03e83",
+        "trajectories.csv": "3f81a56939d070d916be3dda0dfb51137f3f7dab94853deca70b0c470e540648"
+      },
+      "source_commit": "9fd64ae62fe5aea7fe363f3a06d52c7001b477d0",
+      "versions": {
+        "matplotlib": "3.10.3",
+        "mesh-sim": "0.1.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3"
+      }
+    }
+  },
+  "scope": "exploratory synthetic model results"
+}

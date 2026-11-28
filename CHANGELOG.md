@@ -1,5 +1,11 @@
 # Research change history
 
+## 2026-11-28 — Computational audit and manuscript integration
+
+- Audit the eight simulation bundles and recompute selected results from the saved records.
+- Integrate the exploratory findings, controls, and uncertainties into MESH foundations and MESH-UV.
+- Generate measured manuscript figures from the versioned audit snapshot and repair the Quarto PDF build.
+
 ## 2026-11-28 — Academic depth and publication preparation
 
 - Expand foundational reasoning, central/supporting claim hierarchy, theoretical implications, scientific boundaries and independently testable predictions.

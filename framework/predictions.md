@@ -1,5 +1,7 @@
 # Prediction registry
 
+The prediction statuses refer to the proposed scientific tests. The [computational evidence register](evidence.md) tracks exploratory findings and design-specific controls separately.
+
 | Prediction | Proposition | Testable contrast | Experiment | Status |
 |---|---|---|---|---|
 | MESH-H01.1 | P01 | Evaluation response changes with independently characterized exposure or inherited variation | MESH-EXP01.1 | Proposed |

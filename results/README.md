@@ -1,5 +1,7 @@
 # Results
 
+The [computational audit](../research-notes/computational-audit.md) records the source revisions and independent checks behind the [verified summary](verified/summary.json) and manuscript figures.
+
 ## S0 · MESH-R1 mathematical verification
 
 S0 is associated with MESH-P04 and precedes the intervention and predictive tests in MESH-EXP04.1 and MESH-EXP04.2. The smoke and sweep configurations reproduce the numerical tables and figures with the commands in the [simulation README](../simulations/README.md). Local bundles are written to `results/local/`. The bundle records the configuration, tables, figure hashes, and verification tolerances. The [mathematical framework](../framework/mathematical-framework.md) documents the fixed-point calculations.

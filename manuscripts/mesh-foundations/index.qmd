@@ -2,11 +2,11 @@
 title: "The Multilevel Evolutionary Selection Hypothesis: A Framework for Affective Evaluation, Phenotypic Evolution, and Lineage Persistence"
 author: "SamsDevForge (academic author metadata pending)"
 abstract: |
-  MESH proposes reciprocal dynamics between affective evaluation, behavioural decisions and population characteristics. It distinguishes the origins of evaluation, behavioural mediation, phenotypic change, reciprocal feedback, demographic persistence and emergent phenomena. The central claim is that a specific affect–expectation coupling may yield explanatory or predictive value beyond existing coevolutionary models. We outline formal propositions, candidate dynamics and tests. The uncanny valley is one application, not the framework's scope. No computational or empirical validation is presented.
+  MESH proposes reciprocal dynamics between affective evaluation, behavioural decisions and population characteristics. We formulate six propositions, verify a reduced mathematical model, and compare eight forecast structures on unseen synthetic interventions. The reciprocal forecast was the sole winner in 98 of 120 reference reciprocal worlds and 32 of 120 weaker-coupling worlds. It also won some shared-context worlds. In a separate demographic model, feedback increased or decreased restricted mean survival depending on the ecological costs and benefits of cooperation. These results identify conditions under which the proposed mechanism can be distinguished in simulation. Its biological relevance is an empirical question.
 bibliography: ../../literature/references.bib
 ---
 
-*Working theoretical manuscript; not peer reviewed. No original verified results.*
+*Working manuscript with audited exploratory simulation results. Independent review is pending.*
 
 # Introduction
 
@@ -83,11 +83,11 @@ This is a reduced dynamical model of aggregate states, independent of MESH-UV. I
 
 Define $S(z)=1/(1+\exp(-z))$. For finite $u,v,b,g$, rates $0<\alpha,\beta\leq1$, and integer delay $d\geq0$, consider
 
-$
+$$
 p_{t+1}=(1-\alpha)p_t+\alpha S(u+b e_t),
 \qquad
 e_{t+1}=(1-\beta)e_t+\beta S(v+g p_{t-d}).
-$
+$$
 
 Here $u,v$ represent context and background processes, $b,g$ are signed aggregate response coefficients, and $\alpha,\beta$ describe rates of relaxation. The rates do not directly encode selection coefficients. The first link summarizes an effective state response; it must eventually be derived or estimated from independently specified ecological, transmission and behavioural processes. Neither coefficient is assumed positive. Set initial histories $p_{-d},\ldots,p_0,e_0$ inside the unit interval. Convexity of each update and $0<S<1$ imply boundedness by induction. The model imposes no target optimum, assigns no intrinsic disadvantage to rarity and contains no demographic or mortality mechanism.
 
@@ -97,10 +97,10 @@ At a fixed point $p^*=S(u+b e^*)$ and $e^*=S(v+g p^*)$; the delay and rates do n
 
 Write $s_p=p^*(1-p^*)$, $s_e=e^*(1-e^*)$, and $K=bg s_p s_e$, the local loop gain. On a regular equilibrium branch $K\ne1$, implicit differentiation with respect to $u$ at fixed other parameters gives
 
-$
+$$
 \frac{\partial p^*}{\partial u}=\frac{s_p}{1-K},\qquad
 \frac{\partial e^*}{\partial u}=\frac{g s_e s_p}{1-K}.
-$
+$$
 
 Positive loop gain below one amplifies the local equilibrium response relative to holding the second state fixed; negative gain attenuates it. The formula is local, not a statement about fitness. Near $K=1$ the derivative may become large and linear inference may fail. If $b=0$ or $g=0$ the reciprocal loop vanishes even if one-way effects persist. Saturation ($s_p$ or $s_e$ small) also reduces local gain.
 
@@ -108,24 +108,22 @@ Positive loop gain below one amplifies the local equilibrium response relative t
 
 For $d=0$, perturbations around an interior equilibrium have Jacobian
 
-$
+$$
 J=\begin{pmatrix}1-\alpha&\alpha b s_p\\
 \beta g s_e&1-\beta\end{pmatrix}.
-$
+$$
 
 The characteristic polynomial is $\lambda^2-\tau\lambda+\Delta$, where
 $\tau=2-\alpha-\beta$ and $\Delta=(1-\alpha)(1-\beta)-\alpha\beta K$.
 The strict real-coefficient quadratic Schur conditions are
 
-$
-1-\tau+\Delta=\alpha\beta(1-K)>0,
-$
-$
-1+\tau+\Delta=4-2\alpha-2\beta+\alpha\beta(1-K)>0,
-$
-$
-1-\Delta=\alpha+\beta-\alpha\beta+\alpha\beta K>0.
-$
+$$
+\begin{aligned}
+1-\tau+\Delta&=\alpha\beta(1-K)>0,\\
+1+\tau+\Delta&=4-2\alpha-2\beta+\alpha\beta(1-K)>0,\\
+1-\Delta&=\alpha+\beta-\alpha\beta+\alpha\beta K>0.
+\end{aligned}
+$$
 
 For the allowed rates these reduce to $1-1/\alpha-1/\beta<K<1$. Strict inequalities imply local asymptotic stability; equality needs nonlinear or higher-order analysis, and an eigenvalue outside the unit disk implies instability. Oscillation or overshoot is possible, not guaranteed, for negative feedback; the discriminant $\tau^2-4\Delta$ distinguishes real from complex-conjugate linear modes. Positive feedback need not be unstable and negative feedback need not be stable.
 
@@ -133,9 +131,9 @@ For the allowed rates these reduce to $1-1/\alpha-1/\beta<K<1$. Strict inequalit
 
 For $d\ge1$, eliminating the two linearized state amplitudes gives the characteristic equation
 
-$
+$$
 \lambda^d[\lambda-(1-\alpha)][\lambda-(1-\beta)]-\alpha\beta K=0.
-$
+$$
 
 Its roots (with multiplicity) determine local stability of the augmented history state. A delay changes the spectrum without changing the fixed-point equation. A small learning rate or delay can produce lag between observations and evaluation after a context shift; the magnitude and sign must be calculated for a defined perturbation. A different starting state can change the transient; persistent path dependence requires multiple attracting states or other memory, not merely slow convergence. Multiple equilibria are possible in a saturating map but are not inferred from the existence of a single unstable fixed point.
 
@@ -143,7 +141,7 @@ A possible stochastic observation model is $\widehat p_t=M_t/m_t$, with $M_t\mid
 
 ### Interpretation and limits
 
-R1 supplies conditional mathematical deductions about aggregate feedback, not evidence that affect influences biological selection. Its form overlaps generic reciprocal dynamical systems. Frequency dependence may enter through the exposure statistic, but a biological frequency-dependent selection model requires explicit transmission and fitness mechanisms. No extinction or divergence result follows solely from R1. To connect it to P04, independently measure the mediating affect/behaviour link and compare R1 with one-way, shared-context and established coevolutionary models using held-out perturbations. To connect it to P03 or P05, independently justify the ecological and inheritance or demographic link rather than interpreting a scalar statistic as genetic or population fitness.
+R1 supplies conditional mathematical deductions about aggregate feedback. Its form overlaps generic reciprocal dynamical systems. Frequency dependence may enter through the exposure statistic. Biological frequency-dependent selection requires explicit transmission and fitness mechanisms. The reduced system can be used to test lag and divergence, while extinction requires a demographic model. A biological P04 test requires independent measures of the mediating affect and behaviour link and held-out comparisons with one-way, shared-context and established coevolutionary models.
 
 **Boundary conditions:** no heritable variation implies no inferred genetic transmission from this loop; purely learned evaluation may still change behaviour or exposure. Random mating removes a mate-preference route but not all ecological or social routes. Solitary systems can support exposure–evaluation feedback without conspecific affiliation. No evaluative capacity or no consequential behavioural link makes that route absent. Rapid external context change can dominate the loop; near-zero coupling can be scientifically negligible. These are limits, not exceptions added to save the hypothesis.
 
@@ -181,7 +179,7 @@ Candidate domains include recognition, context-dependent appraisal, phenotypic s
 
 Existing frameworks already model preference–trait coevolution, frequency dependence, learning, social selection and reciprocal ecological change. The potential contribution of MESH is a specific, measurable affect–expectation mechanism with distinct predictions. An umbrella name, plausible causal diagram or two coupled equations is not itself evidence of novelty.
 
-![Conceptual comparator architecture. Model performance has not been measured.](../../figures/09-competing-models.svg){#fig-competing-models width=95%}
+![Conceptual comparator architecture used to design the synthetic comparisons.](../../figures/09-competing-models.svg){#fig-competing-models width=95%}
 
 # Independently testable predictions
 
@@ -199,9 +197,33 @@ The P04 test needs evidence in both directions, temporal ordering, independent m
 
 # Computational research programme
 
-The [prediction registry](../../framework/predictions.md) links each proposition to [proposed experiments](../../simulations/experiments.md). Test independent links, match controls, preregister estimands and thresholds, report uncertainty, retain raw data and compare held-out predictions. Separate developmental, population and demographic outcomes. Null and contrary results must remain possible.
+The [prediction registry](../../framework/predictions.md) links each proposition to the [experiment registry](../../simulations/experiments.md). The programme uses matched controls, independent replication units, held-out outcomes, and separate developmental, population, and demographic estimands. The [computational audit](../../research-notes/computational-audit.md) records the exploratory runs, source commits, assumptions, and reproduction commands.
 
-![Proposed traceability from claim to evidence. No experiments have been executed.](../../figures/10-experimental-architecture.svg){#fig-experimental-architecture width=95%}
+![Conceptual traceability from proposition to prediction, simulation output, and evidence review.](../../figures/10-experimental-architecture.svg){#fig-experimental-architecture width=95%}
+
+# Exploratory computational results
+
+## Verification and directional links
+
+In the uncoupled MESH-R1 fixture, the first update gave $(p,e)=(0.275,0.65)$, matching the closed form. The augmented Jacobian and the characteristic polynomial agreed on local classification for all 8,450 combinations in the sweep. The largest spectral discrepancy was below $7\times10^{-15}$. These checks verify the implemented equations and their stability calculations.
+
+In 20 paired EXP04.1 worlds, changing exposure increased the relative evaluation of the more exposed cue by 1.290 model units (95% interval 1.257 to 1.323). The change was 0.216 after washout and zero with learning frozen. In the reverse intervention, switching on evaluation in the decision rule shifted the first offspring census 4.3 percentage points towards the initially common marker (1.6 to 6.9 points). Those outcomes follow the specified learning, choice and inheritance rules. In EXP02.1, a separate probe improved held-out decision log loss by 0.0187 (0.0157 to 0.0217) when it captured independently varying sensitivity. The gain was near zero when the baseline could reconstruct evaluation from its existing inputs. In the EXP03.1 pilot, adding the probe to the frequency-dependent forecast changed held-out trajectory error by an amount close to zero.
+
+## Held-out reciprocal comparison
+
+In EXP04.2, we fit eight forecast structures to each synthetic generator on 48 discovery worlds. Each fit used the initial census and probe, known intervention schedules, and the same optimization budget. Forecasts were scored in 120 held-out worlds per generator, using census mean squared error at generations 1, 3, 6, and 12. The two equally parameterized reciprocal and frequency-dependent forecasts had a paired reference error difference of 0.09569 (95% bootstrap interval 0.08539 to 0.10602), favouring the reciprocal forecast on reciprocal-generated worlds. The largest advantage occurred when the initial census and evaluation pointed in opposite directions. Increasing the fitting budget preserved the reference recovery count. Weaker action coupling reduced the mean gain to 0.00161 (0.00059 to 0.00261).
+
+![Reciprocal forecast sole wins under reference measurements, noisier probes, and weaker action coupling. A sole win requires the next-lowest world-level census error to exceed the prespecified near-tie margin. Each bar uses 120 held-out worlds for the named synthetic generator.](../../figures/generated/11-reciprocal-recovery.pdf){#fig-reciprocal-recovery width=93%}
+
+Reference measurements yielded 98 of 120 sole wins in reciprocal worlds, compared with 96 with noisier probes and 32 with weaker action coupling. The reciprocal model also won 11 of 120 shared-context worlds and one of 120 conventional preference-trait worlds under reference conditions. In shared-context worlds, census errors for the shared-context and learning-only models were nearly identical, while their probe errors were 0.00032 and 0.02405. In the matched exposure pulse, the evaluation probe shifted at the first update and the census first shifted at the second. Learning-only and frequency-dependent controls changed the probe while retaining identical census trajectories. The study estimates distinguishability under specified generators, measurement precision, and interventions.
+
+## Lag and lineage persistence
+
+With a 24-update shock, a four-update delay, and moderate positive feedback, the slow-learning trajectories remained separated after 60 updates following reunion and converged by update 86. The faster-learning case settled at update 38. Strong positive feedback led trajectories to distinct locally stable equilibria under the same final conditions. With finite populations, independent neutral drift also generated persistent differences over the observation window.
+
+Across 160 matched founder and shock blocks in EXP05.1, feedback changed restricted mean survival through generation 72 relative to ecology alone by +2.23 generations (95% interval 0.53 to 4.06) when cooperation replenished resources, zero when cooperation carried neither benefits nor costs, and -5.69 generations (-8.03 to -3.53) when it carried a cost. Comparisons against fixed cooperation reversed both nonzero signs. In the costly feedback regime, surviving founders had mean sensitivity 0.030 higher than all founders (0.002 to 0.060). Conditioning on survival can therefore shift the observed founder distribution even in a setting where the feedback reduced persistence relative to ecology alone.
+
+MESH-UV reports the separate EXP06.1 synthetic affinity study. Perceptual mismatch and appraisal produced the same qualifying paths. That result is consistent with multiple explanations for the nonlinear responses.
 
 # Limitations and ethics
 
@@ -211,7 +233,7 @@ This is a conditional theoretical framework. Historical causal inference require
 
 The distinctive research ambition is not a replacement for Darwinian mechanisms. It is a specific account of a possible perceptual and affective intermediary in reciprocal evolutionary dynamics. The reduced model shows that defining a coupling makes mathematical questions tractable, but it also demonstrates why no universal benefit follows: opposite feedback signs and time scales can change local responses, and an absent link removes the loop. Generic mathematical behaviour has many precedents and does not establish biological novelty.
 
-The strongest future evidence would combine independently measured directional effects and predictive gains over genuinely reciprocal alternatives, not just a simulated example that produces a desired result. A positive result for one application would support only the tested claim; failure of the uncanny valley hypothesis would not settle the independent foundational questions. Conversely, if learning, existing coevolutionary dynamics or common causes fully explain the data, MESH's additional coupling may be unnecessary. The framework would then need narrowing or revision.
+The synthetic studies show that interventions can discriminate among some feedback mechanisms and that some apparent gains disappear in weaker or poorly measured settings. Empirical evaluation requires independently measured directional effects and predictive comparisons with genuinely reciprocal alternatives. If learning, existing coevolutionary dynamics or common causes account for those observations, the added coupling would require narrowing or revision.
 
 # Conclusion
 
@@ -219,7 +241,7 @@ MESH investigates how evaluation can be a product and mediator of evolutionary c
 
 # Declarations
 
-Funding, conflicts, academic authorship and affiliation pending confirmation. No original data or code execution results. AI assisted manuscript drafting and organization. Author review and full literature verification remain necessary.
+Funding, conflicts, academic authorship, and affiliation are pending confirmation. The reported data come from versioned synthetic simulations. Source revisions, raw artifact checksums, and analysis are recorded in the [computational audit](../../research-notes/computational-audit.md). AI assisted manuscript drafting and organization. Author review and full literature verification remain necessary.
 
 # References
 

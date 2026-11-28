@@ -54,6 +54,6 @@ Milestone 5 studies lag and divergence, lineage persistence, and nonlinear respo
 python -m mesh_sim extensions --config simulations/configurations/milestone5.toml --out results/local/milestone5
 ```
 
-Open `perception-viewer.html` directly from the output folder to inspect the held-out paths, task contexts, and evaluation rules. The viewer works offline. The next milestone audits the full simulation record and integrates reproducible findings into the manuscripts.
+Open `perception-viewer.html` directly from the output folder to inspect the held-out paths, task contexts, and evaluation rules. The viewer works offline. The [computational audit](../research-notes/computational-audit.md) describes the verified bundles and figures used in the manuscripts.
 
 Separate exploratory model development from confirmatory experiments. Use abstract nonhuman systems and independent ecological variables; never use real human identities or conditions as undesirable targets. Compare existing models, allow null and adverse effects, and report failures. Commit configuration, seeds, environment, code revision and analysis. The uncanny valley is not a required output of the foundational model.

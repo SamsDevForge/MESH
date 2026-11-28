@@ -1,26 +1,34 @@
 """Static manuscript checks; not scientific peer review."""
 from pathlib import Path
+import os
 import re
 import sys
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-bib = (ROOT / "literature/references.bib").read_text()
+bib = (ROOT / "literature/references.bib").read_text(encoding="utf-8")
 keys = re.findall(r"@\w+\s*\{\s*([^,\s]+)\s*,", bib)
 errors = []
 if len(keys) != len(set(keys)):
     errors.append("Duplicate BibTeX keys")
-for path in ROOT.rglob("*"):
-    if not path.is_file() or ".git" in path.parts or "archive" in path.parts or "_output" in path.parts or "generated" in path.parts:
-        continue
+def sources():
+    ignored = {".git", ".venv", "venv", ".quarto", "_output", "archive",
+               "generated", "__pycache__", ".pytest_cache"}
+    for directory, dirs, files in os.walk(ROOT):
+        parent = Path(directory)
+        dirs[:] = [name for name in dirs if name not in ignored and parent / name != ROOT / "results/local"]
+        yield from (parent / name for name in files)
+
+
+for path in sources():
     if path.suffix in (".yml", ".yaml", ".cff"):
         try:
-            yaml.safe_load(path.read_text())
+            yaml.safe_load(path.read_text(encoding="utf-8"))
         except yaml.YAMLError as exc:
             errors.append(f"{path}: {exc}")
     if path.suffix not in (".md", ".qmd"):
         continue
-    text = path.read_text()
+    text = path.read_text(encoding="utf-8")
     if path.suffix == ".qmd":
         try:
             yaml.safe_load(text.split("---", 2)[1])
@@ -37,6 +45,8 @@ for path in ROOT.rglob("*"):
                 errors.append(f"{path}: missing citation {key}")
         if text.count("$$") % 2:
             errors.append(f"{path}: unbalanced display math delimiters")
+        if re.search(r"(?m)^[ \t]*\$[ \t]*$", text):
+            errors.append(f"{path}: a standalone display math delimiter must use two dollar signs")
     # Inline Markdown links, excluding URLs and fragment-only links.
     clean = re.sub(r"\x60{3}[\s\S]*?\x60{3}", "", text)
     for target in re.findall(r"\]\(([^)\s]+)\)", clean):
