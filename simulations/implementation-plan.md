@@ -1,6 +1,6 @@
 # MESH simulation implementation plan
 
-Designed at revision `78222dc`. The first deliverable is a reproducible numerical implementation of MESH-R1. The primary scientific deliverable is a model comparison for P04 that can detect reciprocal feedback, one-way learning, and an apparent association caused by shared context. S0–S7 name work packages. The repository's proposition, prediction, and experiment IDs identify scientific claims. [Mathematical framework](../framework/mathematical-framework.md) · [Experiment registry](experiments.md) · [Prediction registry](../framework/predictions.md)
+This plan documents the design of S0–S7 from research revision `78222dc`. S0 verifies the numerical implementation of MESH-R1. The central scientific comparison tests whether the P04 design can distinguish reciprocal feedback, one-way learning, and apparent association caused by shared context. The repository's proposition, prediction, and experiment IDs identify scientific claims. [Mathematical framework](../framework/mathematical-framework.md) · [Experiment registry](experiments.md) · [Prediction registry](../framework/predictions.md) · [Run commands](README.md)
 
 ## Execution order
 
@@ -131,4 +131,3 @@ For each experiment, fill an ADEMP record covering aims, data-generating mechani
 5. **Keep evidence traceable.** Save experiment and model IDs, code revision and dirty-tree status, dependency versions, full config and hash, seed derivation, units, run status, runtime, and environment. Keep raw and derived tables separately, plus the analysis command, plots, and a short interpretation. Key runs by config, code, replicate, and scenario. Write a completion marker only after outputs validate. Retries reproduce an interrupted replicate and preserve earlier failures. Index artifacts and checksums in the results registry, including null outcomes. [Results conventions](../results/README.md) · [Evidence classes](../framework/evidence.md)
 
 **Interpretation at release.** Agreement with R1's equations verifies an implementation. Recovery of a mechanism in synthetic worlds establishes conditional sufficiency and identifies where the design has power. Additional predictive value for a biological system would require independently collected observations of exposure, evaluation, action, and later composition, with competing models scored on held-out perturbations or populations. Keep that empirical question open when writing the simulation conclusions. [Foundational manuscript](../manuscripts/mesh-foundations/index.qmd)
-

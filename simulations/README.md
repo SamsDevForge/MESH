@@ -1,6 +1,6 @@
 # Computational research
 
-S0 implements and numerically verifies the aggregate MESH-R1 equations associated with P04. The [experiment registry](experiments.md) defines the proposed scientific tests. The [implementation plan](implementation-plan.md) specifies the milestones.
+S0 implements and numerically verifies the aggregate MESH-R1 equations associated with P04. The [experiment registry](experiments.md) defines the proposed scientific tests. The [simulation design](implementation-plan.md) describes the milestones and controls. The [original simulation proposal](https://github.com/SamsDevForge/MESH/blob/2103e2cbbbcf370bf1a0fe34b8abcca2d618f1c0/simulations/README.md) is preserved in Git history.
 
 ## Run S0
 
