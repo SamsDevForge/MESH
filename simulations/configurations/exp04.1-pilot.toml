@@ -1,0 +1,22 @@
+# Exploratory implementation checks, with parameter values in model units.
+seed = 4021
+blocks = 20
+agents = 100
+initial_marker_ones = 50
+initial_expectation = 0.5
+sensitivity = 0.8
+cue_error = 0.1
+learning_rate = 0.2
+evaluation_weight = 1.0
+incentive = 0.25
+mutation_rate = 0.01
+exposure_steps = 24
+low_ones = 6
+high_ones = 18
+washout_steps = 8
+neutral_replicates = 2000
+trace_agents = 12
+trace_steps = 6
+
+# At alternating ticks, either patch offers different resource probabilities.
+patch_yields = [[0.7, 0.3], [0.4, 0.6]]

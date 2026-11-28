@@ -161,13 +161,16 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def git_metadata():
+def source_metadata():
+    package = Path(__file__).resolve().parent
+    files = {path.relative_to(package).as_posix(): checksum(path)
+             for path in sorted(package.rglob("*.py"))}
     try:
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL)
         status = subprocess.check_output(["git", "status", "--porcelain"], text=True, stderr=subprocess.DEVNULL)
     except (OSError, subprocess.CalledProcessError):
-        return {"revision": None, "dirty": None}
-    return {"revision": revision.strip(), "dirty": bool(status)}
+        return {"revision": None, "dirty": None, "files": files}
+    return {"revision": revision.strip(), "dirty": bool(status), "files": files}
 
 
 def write_json(path, value):
@@ -181,10 +184,7 @@ def checksum(path):
 def run_study(config_path: Path, out: Path):
     start = perf_counter()
     cases, sweep = read_study(config_path)
-    source = git_metadata()
-    package = Path(__file__).resolve().parent
-    source["files"] = {path.relative_to(package).as_posix(): checksum(path)
-                       for path in sorted(package.rglob("*.py"))}
+    source = source_metadata()
     out.mkdir(parents=True, exist_ok=False)
     configuration = {"cases": {name: asdict(scenario) for name, scenario in cases.items()}, "sweep": sweep}
     write_json(out / "configuration.json", configuration)

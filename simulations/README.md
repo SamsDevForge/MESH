@@ -20,8 +20,14 @@ Open the local address printed by the demo. It illustrates the same aggregate dy
 
 The run writes `trajectories.csv`, `comparisons.csv`, `equilibria.csv`, and `stability-sensitivity.csv`. It also records the resolved inputs, package versions, source revision and file hashes, and mathematical tolerances. Analysis verifies the input hashes and renders six PNGs and six PDFs in the run's `figures/` directory. The spectral comparison pairs eigenvalues from the augmented Jacobian and the characteristic polynomial. Sensitivity checks near folds and perturbations near machine-precision state bounds are flagged in the comparison table. Plot and table interpretation is recorded in the [S0 results index](../results/README.md).
 
-## Next milestone
+## Run the agent pilot
 
-Milestone 2 starts with a seeded encounter trace in an abstract population. Define the synthetic marker, pre-action probe, and update schedule before implementing the first exposure-history intervention for EXP04.1. Use the tests for neutral inheritance and frozen learning specified in the plan before fitting reciprocal models.
+Milestone 2 adds an encounter-to-offspring trace, a Wright–Fisher neutral control, and the exploratory EXP04.1 exposure intervention. [Pilot protocol and output schema](protocols/exp04.1-pilot.md)
+
+```sh
+python -m mesh_sim agent-pilot --config simulations/configurations/exp04.1-pilot.toml --out results/local/exp04.1-pilot
+```
+
+Milestone 3 tests learning, behavioral mediation, and phenotype trajectories separately. It also requires an independently verified preference–trait comparator before the reciprocal model comparison.
 
 Separate exploratory model development from confirmatory experiments. Use abstract nonhuman systems and independent ecological variables; never use real human identities or conditions as undesirable targets. Compare existing models, allow null and adverse effects, and report failures. Commit configuration, seeds, environment, code revision and analysis. The uncanny valley is not a required output of the foundational model.

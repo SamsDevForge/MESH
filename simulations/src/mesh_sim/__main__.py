@@ -15,6 +15,9 @@ def main():
     analyze.add_argument("--run", type=Path, required=True)
     demo = commands.add_parser("demo", help="serve the interactive demonstration on loopback")
     demo.add_argument("--port", type=int, default=8765)
+    pilot = commands.add_parser("agent-pilot", help="trace agent encounters and pilot EXP04.1")
+    pilot.add_argument("--config", type=Path, required=True)
+    pilot.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "run":
@@ -25,9 +28,13 @@ def main():
             from .plots import render
             render(args.run)
             print(f"Rendered S0 figures: {args.run / 'figures'}")
-        else:
+        elif args.command == "demo":
             from .demo import serve
             serve(args.port)
+        else:
+            from .agent_pilot import run_pilot
+            run_pilot(args.config, args.out)
+            print(f"Completed agent trace and EXP04.1 pilot: {args.out}")
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"mesh-sim: {error}\n")
 
