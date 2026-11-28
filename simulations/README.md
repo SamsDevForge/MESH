@@ -36,6 +36,16 @@ Milestone 3 adds the S1–S3 component studies, the Kirkpatrick two-locus compar
 python -m mesh_sim mechanisms --config simulations/configurations/milestone3.toml --out results/local/milestone3
 ```
 
-Milestone 4 will test recovery across rivals, including worlds driven by shared context or cultural learning and held-out interventions. The component bundle provides separate checks for the two feedback links and a conventional comparator for those studies.
+## Run the reciprocal comparison
+
+Milestone 4 compares eight forecast structures against eight synthetic generators on unseen interventions and two levels of probe precision. [Comparison protocol and artifact index](protocols/milestone4.md)
+
+```sh
+python -m mesh_sim reciprocal --config simulations/configurations/milestone4.toml --out results/local/milestone4
+python -m mesh_sim reciprocal --config simulations/configurations/milestone4.toml --refinement-budget 320 --out results/local/milestone4-budget
+python -m mesh_sim reciprocal --config simulations/configurations/milestone4.toml --refinement-budget 320 --generator-evaluation 0.45 --out results/local/milestone4-weak
+```
+
+Milestone 5 studies lag and divergence, lineage persistence, and nonlinear responses to independently varied resemblance and discrepancy. The P04 comparison supplies tested intervention schedules and controls for the lag and divergence study.
 
 Separate exploratory model development from confirmatory experiments. Use abstract nonhuman systems and independent ecological variables; never use real human identities or conditions as undesirable targets. Compare existing models, allow null and adverse effects, and report failures. Commit configuration, seeds, environment, code revision and analysis. The uncanny valley is not a required output of the foundational model.

@@ -22,6 +22,17 @@ The agent trace records the encounter, action, ecological outcome, and selected 
 
 The versioned settings regenerate the raw records, paired estimates, and checksums under `results/local/milestone3/`. These pilots characterize synthetic mechanisms and inform the design of the flagship comparison. [Component study protocols](../simulations/protocols/milestone3.md) · [Run command](../simulations/README.md)
 
+## EXP04.2 · Held-out reciprocal model comparison
+
+The reference run fit eight forecast structures to each of eight synthetic generators, then scored census forecasts at generations 1, 3, 6, and 12 in 120 held-out worlds per generator. The models received the same initial measurements and scheduled interventions. The results characterize recovery under these specified synthetic mechanisms and observation conditions. [Comparison protocol](../simulations/protocols/milestone4.md)
+
+- **Reciprocal generator.** With reference probe noise, the reciprocal forecast was the sole winner within the declared scoring rule in 98 of 120 worlds. It reduced census mean squared error by 0.09569 relative to the equally parameterized frequency-dependent forecast (paired 95% interval 0.08539–0.10602). The gain was largest in mixed-history worlds, where initially observed census composition and evaluation were deliberately opposed.
+- **Rival generators.** The reciprocal forecast also won 11 of 120 shared-context worlds and one of 120 conventional preference–trait worlds. In shared-context worlds the mean census errors of the shared-context and learning-only forecasts were nearly identical. Their probe mean squared errors were 0.00032 and 0.02405, respectively. The additional readout distinguished a mechanism that census error alone could barely separate.
+- **Measurement and coupling sensitivity.** With noisier probes, the reciprocal forecast still won 96 of 120 reciprocal worlds, and the census-error gain over frequency dependence fell to 0.07151. A larger calibration budget preserved the 98 reference-noise wins and reduced capped fits from 88 to 30 of 128. With weak action coupling at that larger budget, the reciprocal forecast won 32 of 120 worlds with reference probe noise. Its mean gain over frequency dependence shrank to 0.00161 (0.00059–0.00261).
+- **Matched exposure perturbation.** A novel pulse shifted the reciprocal generator's mean evaluation probe by 12.2 percentage points at generation 1. The census first responded at generation 2, shifting 5.8 points toward the pulse direction (3.6–7.9). Under learning alone or frequency-dependent choice, the same pulse shifted the probe while the census stayed identical to its matched control.
+
+The output bundle includes the full matrix, family-specific errors and paired intervals, near-tie and sole-win counts, and both figures. The exact calibration budget and other settings are recorded in each bundle. [Reproduction commands](../simulations/README.md)
+
 When experiments exist, retain configurations, seeds, source commit, environment information, raw outputs, analysis scripts and processed figures. Document failed runs, uncertainty, and negative findings. Distinguish simulated evidence from human or animal observations.
 
 

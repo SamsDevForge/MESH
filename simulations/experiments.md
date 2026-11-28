@@ -1,6 +1,6 @@
 # Experiment registry
 
-The registry defines the research tests. Exploratory runs verify the aggregate equations, check the directional interventions, and evaluate the component mechanisms in synthetic worlds. [S0 mathematical verification](README.md) · [EXP04.1 pilot protocol](protocols/exp04.1-pilot.md) · [Milestone 3 protocols](protocols/milestone3.md)
+The registry defines the research tests. Exploratory runs verify the aggregate equations, check the directional interventions, and compare the mechanisms on novel synthetic perturbations. [S0 mathematical verification](README.md) · [EXP04.1 pilot](protocols/exp04.1-pilot.md) · [Component studies](protocols/milestone3.md) · [Reciprocal comparison](protocols/milestone4.md)
 
 | Experiment | Prediction | Matched comparison and primary outcome |
 |---|---|---|

@@ -21,6 +21,11 @@ def main():
     mechanisms = commands.add_parser("mechanisms", help="run milestone 3 component and control studies")
     mechanisms.add_argument("--config", type=Path, required=True)
     mechanisms.add_argument("--out", type=Path, required=True)
+    reciprocal = commands.add_parser("reciprocal", help="compare P04 forecasts on unseen interventions")
+    reciprocal.add_argument("--config", type=Path, required=True)
+    reciprocal.add_argument("--out", type=Path, required=True)
+    reciprocal.add_argument("--refinement-budget", type=int, help="override the equal budget for a sensitivity run")
+    reciprocal.add_argument("--generator-evaluation", type=float, help="change the synthetic action coupling")
     args = parser.parse_args()
     try:
         if args.command == "run":
@@ -38,10 +43,14 @@ def main():
             from .agent_pilot import run_pilot
             run_pilot(args.config, args.out)
             print(f"Completed agent trace and EXP04.1 pilot: {args.out}")
-        else:
+        elif args.command == "mechanisms":
             from .mechanisms import run_mechanisms
             run_mechanisms(args.config, args.out)
             print(f"Completed milestone 3 component studies: {args.out}")
+        else:
+            from .reciprocal_study import run_reciprocal
+            run_reciprocal(args.config, args.out, args.refinement_budget, args.generator_evaluation)
+            print(f"Completed milestone 4 reciprocal comparison: {args.out}")
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"mesh-sim: {error}\n")
 
