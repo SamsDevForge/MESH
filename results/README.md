@@ -47,3 +47,20 @@ When experiments exist, retain configurations, seeds, source commit, environment
 
 
 For each registered experiment, add its ID, linked prediction and proposition, exact source commit, configuration, raw data, and analysis location.
+
+## S8 · Heritable near-match avoidance, MESH-EXP06.3
+
+Across 48 independent synthetic worlds, the introduction draw designated 163 founders in 45 worlds. Every one of the 48 worlds ran in both behavioral arms under all four environments, giving 384 runs. The three worlds with no introduction contribute demographic records and have an undefined carrier contrast.
+
+Each entry below is the mean change for designated founders relative to their baseline counterparts. Parentheses give exploratory 95% paired world-bootstrap intervals. One tick is one model update. The maximum follow-up was 24 ticks.
+
+| Environment | Change in individual survival, ticks | Change in direct offspring per founder | Change in lineage presence at tick 24, percentage points |
+|---|---:|---:|---:|
+| Neither pressure | 0.00 (0.00, 0.00) | −0.057 (−0.094, −0.026) | −0.32 (−0.95, 0.00) |
+| Illness only | 0.00 (0.00, 0.00) | −0.061 (−0.101, −0.029) | −0.87 (−2.30, 0.00) |
+| Conflict only | +0.49 (+0.19, +0.85) | −0.051 (−0.092, −0.015) | −1.35 (−5.29, +2.22) |
+| Both pressures | +0.49 (+0.20, +0.83) | −0.017 (−0.070, +0.046) | −0.56 (−5.00, +3.70) |
+
+Under conflict alone, designated founders experienced 0.23 fewer conflicts and 0.70 fewer safe contacts on average. They lived longer and produced fewer offspring. With both pressures present, the interval for lineage presence spans gains and losses. Illness alone produced zero observed change in average founder survival in this seed block. The experiment tests the supplied near-match response in this ecology. Its specificity relative to a generally cautious rule is the next planned comparison.
+
+The [complete pilot bundle](verified/uv-survival-pilot.zip) contains 36,864 founder records, 27,648 species-by-tick records, per-world contrasts, both summary tables, the configuration and the source manifest. Two clean runs produced byte-identical tables. All reported paired means were separately reconstructed from the founder records. Archive SHA-256 is `026e110c66ce6518ca5bb0012d757b1cc59c356886920cbcc3648a3ebfdcfc6d`. [Simulation source at 89413ef](https://github.com/SamsDevForge/MESH/commit/cffcf778c1bcef23b1cc8655cb2626c6f70c73a9) · [Protocol](../simulations/protocols/uv-survival.md)

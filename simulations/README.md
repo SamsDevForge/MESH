@@ -48,6 +48,12 @@ python -m mesh_sim reciprocal --config simulations/configurations/milestone4.tom
 
 ## Run the extension studies
 
+For the separate multispecies experiment on heritable near-match avoidance, run the pilot with the following command. The [S8 protocol](protocols/uv-survival.md) defines the paired worlds, four environmental settings and outcome measures.
+
+```sh
+python -m mesh_sim uv-survival --config simulations/configurations/uv-survival-pilot.toml --out results/local/uv-survival-pilot
+```
+
 Milestone 5 studies lag and divergence, lineage persistence, and nonlinear responses to independently varied resemblance and discrepancy. [Extension protocols](protocols/milestone5.md)
 
 ```sh
