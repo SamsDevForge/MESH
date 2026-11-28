@@ -38,7 +38,7 @@ Equations @eq-affinity and @eq-threshold can produce nonlinear patterns by const
 
 # Competing accounts and predictions
 
-Reproductive appraisal is not sexual attraction or general recognition. Infant visual preference results [@lewkowicz2012] and expertise-dependent sensitivity to distortion [@diel2022; @diel2022expertise] challenge a strictly reproductive explanation. Independently vary resemblance, discrepancy, context and exposure. Test P06/H06.1 for a dip and recovery on held-out synthetic stimuli, and H06.2 for added explanatory value of independently measured reproductive relevance in appropriate adult contexts. Compare perceptual-only models and distinguish affinity, eeriness, disgust and attractiveness.
+Reproductive appraisal concerns perceived reproductive relevance. Lewkowicz and Ghazanfar measured infants' looking preferences for human and avatar faces [@lewkowicz2012]. Diel and Lewis measured ratings of facial distortions and tested experimentally trained observers with novel objects [@diel2022; @diel2022expertise]. These studies motivate developmental and perceptual alternatives. The outcomes cover different constructs, including looking time and rated uncanniness. H06.1 concerns dip and recovery on held-out synthetic stimuli. H06.2 calls for independently measuring reproductive relevance in appropriate adult contexts alongside perceptual alternatives and separate measures of affinity, eeriness, disgust, and attractiveness.
 
 # Held-out synthetic perception study
 
@@ -50,7 +50,7 @@ Before scoring test families, discovery-panel variability set a minimum contrast
 
 ## Results
 
-Perceptual mismatch and appraisal met the joint criterion on the same two of 24 variable-discrepancy paths in both tasks. The category-only model and the constant-stimulus control yielded no qualifying paths. Figure @fig-held-out-affinity shows one qualifying ordinary-task path and a fixed-discrepancy control. In this design the placement of discrepancy along the resemblance path determined whether the learned predictions rose monotonically or dipped and recovered.
+Perceptual mismatch and appraisal met the joint criterion on the same two of 24 variable-discrepancy paths in both tasks. The path count describes the enumerated stimulus grid. The overlapping paths reuse stimulus cells, and inference resamples families and training runs. The category-only model and the constant-stimulus control yielded no qualifying paths. Figure @fig-held-out-affinity shows one qualifying ordinary-task path and a fixed-discrepancy control. In this design the placement of discrepancy along the resemblance path determined whether the learned predictions rose monotonically or dipped and recovered.
 
 ![Audited held-out ordinary-task results. At left, discrepancy levels follow the qualifying order 2, 1, 4, 3 as resemblance increases. At right, discrepancy stays fixed at 0.375. Affinity is predicted task success minus a constant engagement cost. Confidence limits and all paths appear in the result bundle.](../../figures/generated/12-held-out-affinity.pdf){#fig-held-out-affinity width=93%}
 
