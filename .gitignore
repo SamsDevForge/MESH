@@ -6,3 +6,7 @@ venv/
 .pytest_cache/
 .env
 .DS_Store
+
+.quarto/
+_output/
+*_files/

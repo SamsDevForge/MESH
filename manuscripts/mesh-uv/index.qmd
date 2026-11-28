@@ -1,0 +1,54 @@
+---
+title: "MESH-UV: Affective Evaluation Thresholds and the Uncanny Valley"
+author: "SamsDevForge (academic author metadata pending)"
+abstract: |
+  The uncanny valley is investigated as a specialized application of MESH. A candidate explanation separates resemblance, context-conditioned discrepancy, familiarity and appraisal relevance. Increasing relevance may alter the weighting of discrepancies and generate a nonlinear affinity response. We compare reproductive appraisal with perceptual and developmental accounts and outline independently testable predictions. No empirical or computational validation is presented.
+bibliography: ../../literature/references.bib
+---
+
+*Working theoretical manuscript; not peer reviewed. No original verified results.*
+
+# Introduction
+
+Mori's uncanny valley describes a possible nonmonotonic relationship between human likeness and affinity [@mori2012]. This application is independent of the validity of the broader MESH reciprocal dynamics. Configural processing and realism inconsistency are substantial competing explanations [@macdorman2016; @diel2021].
+
+# Reproductive evaluation threshold
+
+The author's original observation is that affinity may initially rise while reproductive relevance remains limited. As resemblance increases, specialized appraisal may change how discrepancies are weighted. A large discrepancy-related response could outweigh baseline affinity; recovery is possible as perceived inconsistency falls. Laue's discussion of intimacy and humanlike robots provides relevant prior art [@laue2017]. RETM is a working label.
+
+![Illustrative mathematical curves with arbitrary coefficients; not measured or fitted data.](../../figures/07-evaluation-threshold.svg){#fig-evaluation-threshold width=95%}
+
+# Independent resemblance and discrepancy
+
+A stylized entity can be internally consistent, while a photorealistic entity can contain unnatural motion or other discrepancies. Let $x$ be resemblance, $d$ discrepancy and $c$ context. A provisional response surface is
+
+$$
+A(x,d,c)=F(x,c)-\sum_j k_jR_j(x,c)D_j(d,c).
+$$ {#eq-affinity}
+
+The index $j$ denotes independently defined evaluation channels. A one-channel candidate reduces to $A(x)=F(x)-kR(x)D(x)$. An illustrative logistic activation is
+
+$$
+R(x)=\frac{1}{1+e^{-a(x-t)}}.
+$$ {#eq-threshold}
+
+Equations @eq-affinity and @eq-threshold can produce nonlinear patterns by construction. They are descriptive candidates, not proof of emergence. Independent stimulus paths across the surface can yield a dip, monotonic increase, or no consistent relationship.
+
+![Illustrative affinity surface A = x − 0.9 R(x)d with R logistic (a = 14, t = 0.65). Arbitrary parameters; no experimental values.](../../figures/08-response-surface.svg){#fig-response-surface width=95%}
+
+# Competing accounts and predictions
+
+Reproductive appraisal is not sexual attraction or general recognition. Infant visual preference results [@lewkowicz2012] and expertise-dependent sensitivity to distortion [@diel2022] challenge a strictly reproductive explanation. Independently vary resemblance, discrepancy, context and exposure. Test P06/H06.1 for a dip and recovery on held-out synthetic stimuli, and H06.2 for added explanatory value of independently measured reproductive relevance in appropriate adult contexts. Compare perceptual-only models and distinguish affinity, eeriness, disgust and attractiveness.
+
+# Limitations and conclusion
+
+The proposed mechanism may be a by-product, directly evolved, learned or absent. A descriptive curve is not a historical explanation. Failure to improve upon perceptual alternatives weakens MESH-UV without automatically invalidating independently tested MESH propositions. See the [foundational manuscript](../mesh-foundations/index.qmd) for general ethical scope and the [expanded notes](../../applications/mesh-uv/README.md) for historical context.
+
+# Declarations
+
+No original results. Academic author details and funding/conflicts pending confirmation. AI assisted drafting; author review required.
+
+# References
+
+::: {#refs}
+:::

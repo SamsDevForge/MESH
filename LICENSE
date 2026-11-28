@@ -1,6 +1,6 @@
-MESH-UV — licensing scope
+MESH — licensing scope
 
-Copyright and attribution: MESH-UV contributors, maintained by SamsDevForge (2026–present), to the extent rights exist.
+Copyright and attribution: MESH contributors, maintained by SamsDevForge (2026–present), to the extent rights exist.
 
 1. Original research prose, manuscript drafts, documentation (including README files), conceptual diagrams, and original research figures and data, where copyright or similar rights apply, are licensed under Creative Commons Attribution 4.0 International (CC-BY-4.0).
 
@@ -14,6 +14,6 @@ Canonical text: https://www.apache.org/licenses/LICENSE-2.0.txt
 
 These licenses apply to their respective materials, not as a choice of two licenses for every file. Where a file contains both code and original research prose, the relevant portions are subject to their respective licenses. Explicit third-party license notices take precedence for third-party materials; cited papers, external datasets, and external images are not relicensed by this repository.
 
-Suggested attribution: MESH-UV, SamsDevForge and credited contributors, https://github.com/SamsDevForge/MESH-UV (identify the version and modifications).
+Suggested attribution: MESH, SamsDevForge and credited contributors, https://github.com/SamsDevForge/MESH (identify the version and modifications).
 
 Licensing does not establish scientific priority or confer exclusive ownership of an underlying scientific idea.

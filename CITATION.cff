@@ -4,8 +4,8 @@ title: "The Multilevel Evolutionary Selection Hypothesis: A Framework for Affect
 type: software
 authors:
   - name: "SamsDevForge"
-repository-code: "https://github.com/SamsDevForge/MESH-UV"
-url: "https://github.com/SamsDevForge/MESH-UV"
+repository-code: "https://github.com/SamsDevForge/MESH"
+url: "https://github.com/SamsDevForge/MESH"
 abstract: "A proposed theoretical and computational framework for reciprocal dynamics between affective evaluation, behaviour, phenotypic evolution and lineage persistence. MESH-UV is a specialized application. Research is under development."
 keywords:
   - uncanny valley

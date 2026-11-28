@@ -1,48 +1,54 @@
-# MESH — Multilevel Evolutionary Selection Hypothesis
+# MESH
 
-**The Multilevel Evolutionary Selection Hypothesis: A Framework for Affective Evaluation, Phenotypic Evolution, and Lineage Persistence**
+**Multilevel Evolutionary Selection Hypothesis**
 
-A standalone theoretical and computational research framework investigating how affective evaluation shapes behavioural decisions and evolutionary trajectories, and how those outcomes reciprocally shape evaluation itself.
+A theoretical and computational framework for affective evaluation, phenotypic evolution and lineage persistence.
 
-**MESH-UV**, the uncanny valley application, is the motivating observation and a principal test case, not the scope or prerequisite of MESH. The repository retains its original name for continuity.
+*Working research · Open documentation · Under development*
 
-**Status:** Proposed framework; no validated computational or empirical results; not peer reviewed.
+## Research overview
 
-## Fundamental research question
+MESH proposes that affective evaluation can be both a product and a mediator of evolutionary change. Perceptual experience shapes expectations and affect; evaluation influences behaviour; consequential behaviour can change population distributions, which may modify subsequent experiences and selection pressures.
 
-How do affective evaluation mechanisms mediate behavioural decisions, phenotypic distributions and evolutionary trajectories, and how do the consequences of those decisions reciprocally shape the mechanisms?
+The central question is whether explicitly modelling this reciprocal coupling yields explanatory or predictive value beyond existing evolutionary frameworks. MESH-UV, the uncanny valley application, is the motivating observation and a separate test case.
 
-## Six foundational pillars
+**Start here:** [Foundational manuscript](manuscripts/mesh-foundations/index.qmd) · [Proposition registry](framework/propositions.md) · [Terminology](framework/terminology.md).
 
-1. Evolutionary emergence of affective evaluation.
-2. Behaviour as a mediator of selection.
-3. Affective influence on phenotypic evolution.
-4. Reciprocal evolution of perception and phenotype — the central proposed coupling.
-5. Population and lineage persistence.
-6. Emergent perceptual and behavioural phenomena, including the uncanny valley.
+## Foundational mechanism
 
-## Research documents
+![Conceptual reciprocal loop from population distribution through exposure, evaluation and behaviour back to population distribution](figures/01-reciprocal-mechanism.svg)
 
-| Document | Purpose |
-| --- | --- |
-| [Foundational MESH framework](research/mesh-framework.md) | Central proposition, six pillars, theoretical positioning and falsifiability |
-| [Foundational manuscript](paper/mesh-foundations.md) | Primary theoretical paper, draft |
-| [Reciprocal mathematical framework](research/mathematical-framework.md) | General dynamics and specialized MESH-UV affinity model |
-| [MESH-UV application](research/mesh-uv.md) | Expanded evolutionary pathway, thresholds and nonlinear response |
-| [Original observations](research/original-observations.md) | Original reasoning, preserved |
-| [Integrated research context](research/research-context.md) | Prior MESH-UV context and revised hierarchy |
-| [Literature review](research/literature-review.md) | Prior art and competing explanations |
-| [MESH-UV manuscript](paper/manuscript.md) | Original application-focused draft |
-| [Simulation plan](simulations/README.md) | Standalone and application-level tests |
-| [Publication roadmap](paper/README.md) | Proposed research outputs |
-| [Results](results/README.md) | No verified outputs yet |
+*Conceptual schematic, not experimental evidence. Arrows represent proposed causal links.*
 
-MESH is not a claim of replacing evolutionary theory. It must demonstrate explanatory or predictive value beyond existing selection, preference–trait coevolution, niche construction, gene–culture coevolution and learning models. The uncanny valley subhypothesis may fail without invalidating independently tested foundational propositions.
+## Six pillars
 
-The framework concerns descriptive evolutionary processes, not human worth or the desirability of traits. Uncommon appearance and disability are not evidence of danger or genetic inferiority. Research uses abstract nonhuman models, permits adaptive, neutral and maladaptive outcomes, and does not advocate exclusion or violence.
+| ID | Research domain |
+|---|---|
+| MESH-P01 | Emergence of affective evaluation |
+| MESH-P02 | Behaviour as a mediator of selection |
+| MESH-P03 | Evaluation-mediated phenotypic change |
+| MESH-P04 | Reciprocal evolution of evaluation and phenotype (central proposition) |
+| MESH-P05 | Conditional effects on population and lineage persistence |
+| MESH-P06 | Emergent nonlinear perceptual phenomena |
 
-## Licensing and citation
+## Manuscripts
 
-Research and documentation: CC BY 4.0. Software: Apache-2.0. See [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff). Existing license scopes are unchanged. No DOI registered.
+- [MESH foundations](manuscripts/mesh-foundations/index.qmd) — authoritative working manuscript.
+- [MESH-UV](manuscripts/mesh-uv/index.qmd) — application to uncanny aversion.
+- [Publication and rendering instructions](manuscripts/README.md).
 
-Maintained by [SamsDevForge](https://github.com/SamsDevForge). AI assisted in drafting and organization; scientific claims, authorship and references require author review.
+## Mathematics and computational research
+
+[Mathematical framework](framework/mathematical-framework.md) · [Predictions](framework/predictions.md) · [Experiment registry](simulations/experiments.md) · [Results](results/README.md).
+
+[Literature synthesis](literature/review.md) · [Bibliography](literature/references.bib) · [Original observations](research-notes/original-observations.md).
+
+## Research status
+
+Framework, manuscript sources, conceptual figures and proposed experimental protocols are documented. Originality assessment, simulation implementation, validation, empirical evidence and academic author review remain pending. No simulation result or peer review is claimed.
+
+## Citation and licensing
+
+[Citation metadata](CITATION.cff) · [License scope](LICENSE) · [Change history](CHANGELOG.md). Original research material: CC BY 4.0; original software: Apache-2.0. Cite an exact commit or release. No DOI has been registered.
+
+Research ethics and limitations are consolidated in the foundational manuscript. Maintained by [SamsDevForge](https://github.com/SamsDevForge).

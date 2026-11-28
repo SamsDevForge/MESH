@@ -1,0 +1,22 @@
+project:
+  type: default
+  render:
+    - manuscripts/mesh-foundations/index.qmd
+    - manuscripts/mesh-uv/index.qmd
+  output-dir: _output
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    geometry: margin=27mm
+    fontsize: 11pt
+    pdf-engine: lualatex
+    number-sections: true
+    colorlinks: true
+    fig-pos: H
+    keep-tex: false
+    toc: true
+    toc-depth: 2
+    cite-method: citeproc
+execute:
+  enabled: false

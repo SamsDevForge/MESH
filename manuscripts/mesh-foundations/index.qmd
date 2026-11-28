@@ -1,0 +1,103 @@
+---
+title: "The Multilevel Evolutionary Selection Hypothesis: A Framework for Affective Evaluation, Phenotypic Evolution, and Lineage Persistence"
+author: "SamsDevForge (academic author metadata pending)"
+abstract: |
+  MESH proposes reciprocal dynamics between affective evaluation, behavioural decisions and population characteristics. It distinguishes the origins of evaluation, behavioural mediation, phenotypic change, reciprocal feedback, demographic persistence and emergent phenomena. The central claim is that a specific affect–expectation coupling may yield explanatory or predictive value beyond existing coevolutionary models. We outline formal propositions, candidate dynamics and tests. The uncanny valley is one application, not the framework's scope. No computational or empirical validation is presented.
+bibliography: ../../literature/references.bib
+---
+
+*Working theoretical manuscript; not peer reviewed. No original verified results.*
+
+# Introduction
+
+Evolutionary processes shape organisms' capacities for perception and action. Behaviour can in turn influence evolutionary outcomes. Preference–trait coevolution already formalizes reciprocal changes [@lande1981; @kirkpatrick1982], and niche construction describes the modification of selection environments by organisms [@laland2016]. MESH asks whether an explicitly measured coupling of affect, expectations, behaviour and changing population distributions adds predictive value to these established frameworks.
+
+# Fundamental research proposition
+
+Organisms develop mechanisms that recognize, interpret and evaluate their surroundings. Evaluation may influence decisions relevant to survival, reproduction and social interaction. Where these decisions affect transmission of heritable variation, population composition may change. Subsequent exposures and selection pressures may modify evaluation itself. This proposed reciprocal relationship is central to MESH.
+
+![Conceptual MESH mechanism. Each arrow is a proposed causal link requiring independent evidence.](../../figures/01-reciprocal-mechanism.svg){#fig-reciprocal-mechanism width=95%}
+
+# Six foundational propositions
+
+P04 is the central coupling; the other propositions investigate origins, component processes, downstream consequences or observable applications. The complete [proposition registry](../../framework/propositions.md) contains assumptions, mechanisms, predictions, prior literature, counterexamples and weakening criteria. Identifiers are stable across revisions.
+
+| ID | Proposition |
+|---|---|
+| MESH-P01 | Evaluation can emerge through selection on component mechanisms, direct selection or learning. |
+| MESH-P02 | Affect can influence behaviour with evolutionary consequences. |
+| MESH-P03 | Consequential behaviour can influence heritable phenotype distributions. |
+| MESH-P04 | Evaluation and population composition may reciprocally change, with distinguishable predictive consequences. |
+| MESH-P05 | Feedback may have conditional demographic and lineage consequences. |
+| MESH-P06 | Contextual evaluation may generate nonlinear perceptual phenomena. |
+
+![Conceptual relationship of the six pillars. P04 is the centrepiece; the arrangement is not a historical timeline.](../../figures/02-pillars.svg){#fig-pillars width=95%}
+
+# Evolutionary and developmental foundations
+
+## P01: Emergence
+
+A candidate sequence is basic recognition, conspecific recognition, context-sensitive appraisal, discrepancy sensitivity, affective association, and emergent behavioural response. It is a conceptual ordering of capacities, not a reconstructed phylogeny. Tinbergen's four questions distinguish mechanism, ontogeny, function and history [@tinbergen1963]. Direct adaptive selection on an affective response and indirect emergence from selected capacities are distinct explanations.
+
+## P02–P03: Behavioural mediation and phenotypic change
+
+Affect, action and biological consequences are distinct. Unequal costs of errors under uncertainty can explain some disproportionately cautious responses [@nesse2005]. False positives can be costly, and subjective deviation is not objective risk. Reproductive decisions can change trait frequencies without implying adaptive improvement [@lande1981; @kirkpatrick1982; @koeslag1994]. The original historical proposal concerns possible changes in trait prevalence through social and reproductive outcomes; it does not establish disappearance of any specific variant.
+
+![Conceptual separation of evaluation, behaviour and independently measured outcomes.](../../figures/04-behaviour-selection.svg){#fig-behaviour-selection width=95%}
+
+# P04: Reciprocal dynamics
+
+Let $P_t$ represent population characteristics, $E_t$ evaluation-state distributions and $C_t$ environmental and social context. A provisional structural representation is
+
+$$
+P_{t+1}=\Phi(P_t,E_t,C_t)
+$$ {#eq-population}
+
+$$
+E_{t+1}=\Psi(E_t,P_t,C_t).
+$$ {#eq-evaluation}
+
+Equations @eq-population and @eq-evaluation describe possible cross-dependence, not a completed model. Heritable variation, individual learning and cultural transmission need separate states and timescales. Shared environmental causes can generate apparent coupling; each direction must be tested independently. A coupled model must be compared with established preference–trait and niche-construction alternatives at comparable complexity.
+
+![Conceptual genetic, developmental and cultural timescales. No quantitative durations are assumed.](../../figures/03-timescales.svg){#fig-timescales width=95%}
+
+![Conceptual distinction between one-way change and reciprocal dynamics.](../../figures/05-population-feedback.svg){#fig-population-feedback width=95%}
+
+# P05: Population and lineage persistence
+
+Individual reproductive outcomes do not necessarily improve population persistence. Diversity, cooperation, ecology and stochastic demography may change the direction of an effect. Species sorting is a distinct evolutionary level [@jablonski2008]; archaeological accounts of care also challenge a uniformly exclusionary view of ancestral behaviour [@spikins2018]. The original survivorship-bias proposition is conditional: if mechanisms affect persistence, survivors may be an unrepresentative sample. Extinct lineages cannot be presumed to have lacked evaluation mechanisms.
+
+![Conceptual survivor sampling with different hypothetical lineages; not extinction data or a claim about the cause of extinction.](../../figures/06-lineage-persistence.svg){#fig-lineage-persistence width=95%}
+
+# P06: Emergent phenomena and applications
+
+Candidate domains include recognition, context-dependent appraisal, phenotypic stability, divergence and maladaptive aversion. The uncanny valley application is described in the separate MESH-UV manuscript. Its failure would not independently refute P04; conversely, a fitted valley cannot validate the foundational causal loop.
+
+# Competing explanations and novelty
+
+Existing frameworks already model preference–trait coevolution, frequency dependence, learning, social selection and reciprocal ecological change. The potential contribution of MESH is a specific, measurable affect–expectation mechanism with distinct predictions. An umbrella name, plausible causal diagram or two coupled equations is not itself evidence of novelty.
+
+![Conceptual comparator architecture. Model performance has not been measured.](../../figures/09-competing-models.svg){#fig-competing-models width=95%}
+
+# Computational research programme
+
+The [prediction registry](../../framework/predictions.md) links each proposition to [proposed experiments](../../simulations/experiments.md). Test independent links, match controls, preregister estimands and thresholds, report uncertainty, retain raw data and compare held-out predictions. Separate developmental, population and demographic outcomes. Null and contrary results must remain possible.
+
+![Proposed traceability from claim to evidence. No experiments have been executed.](../../figures/10-experimental-architecture.svg){#fig-experimental-architecture width=95%}
+
+# Limitations and ethics
+
+This is a conditional theoretical framework. Historical causal inference requires independent evidence; simulation alone establishes only model-dependent sufficiency. Multilevel refers here to explanatory scales, not an established formal multilevel selection result. Biological fitness is context-dependent and does not measure human dignity. Atypical characteristics and disability are not evidence of danger or inferiority. The historical hypotheses are descriptive; research does not advocate violence, discrimination or reproductive restrictions. Computational work uses abstract nonhuman systems; human or animal research requires appropriate review.
+
+# Conclusion
+
+MESH investigates how evaluation can be a product and mediator of evolutionary change. Its independent scientific value depends on testing each proposed link and demonstrating predictive gains over established theory. The framework should be revised where evidence contradicts it.
+
+# Declarations
+
+Funding, conflicts, academic authorship and affiliation pending confirmation. No original data or code execution results. AI assisted manuscript drafting and organization. Author review and full literature verification remain necessary.
+
+# References
+
+::: {#refs}
+:::
