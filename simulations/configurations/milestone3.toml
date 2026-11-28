@@ -1,0 +1,15 @@
+# Independent worlds and deliberately small exploratory runs.
+seed = 4030
+worlds = 24
+discovery_worlds = 12
+agents = 120
+generations = 24
+encounters = 8
+mutation_rate = 0.01
+learning_rate = 0.25
+initial_marker_frequency = 0.65
+evaluation_weight = 3.0
+ecology_strength = 0.35
+viability_cost = 0.4
+mate_preference = 3.0
+recombination = 0.25

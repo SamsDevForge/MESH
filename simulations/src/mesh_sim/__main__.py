@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 def main():
-    parser = argparse.ArgumentParser(description="MESH-R1 mathematical verification (S0)")
+    parser = argparse.ArgumentParser(description="MESH computational research")
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("run", help="write study tables and mathematical checks")
     run.add_argument("--config", type=Path, required=True)
@@ -18,6 +18,9 @@ def main():
     pilot = commands.add_parser("agent-pilot", help="trace agent encounters and pilot EXP04.1")
     pilot.add_argument("--config", type=Path, required=True)
     pilot.add_argument("--out", type=Path, required=True)
+    mechanisms = commands.add_parser("mechanisms", help="run milestone 3 component and control studies")
+    mechanisms.add_argument("--config", type=Path, required=True)
+    mechanisms.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "run":
@@ -31,10 +34,14 @@ def main():
         elif args.command == "demo":
             from .demo import serve
             serve(args.port)
-        else:
+        elif args.command == "agent-pilot":
             from .agent_pilot import run_pilot
             run_pilot(args.config, args.out)
             print(f"Completed agent trace and EXP04.1 pilot: {args.out}")
+        else:
+            from .mechanisms import run_mechanisms
+            run_mechanisms(args.config, args.out)
+            print(f"Completed milestone 3 component studies: {args.out}")
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"mesh-sim: {error}\n")
 

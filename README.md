@@ -45,7 +45,7 @@ The central question is whether explicitly modelling this reciprocal coupling yi
 
 ## Research status
 
-The foundational manuscript, reduced mathematical model, conceptual figures, and experiment protocols are documented. [S0 mathematical verification](simulations/README.md) implements MESH-R1 with reproducible numerical checks and figures. An [exploratory EXP04.1 pilot](simulations/protocols/exp04.1-pilot.md) checks the exposure intervention in a synthetic agent model. Confirmatory comparisons, empirical validation, and independent review are pending. [Review and release criteria](research-notes/review-and-release.md)
+The foundational manuscript, reduced mathematical model, conceptual figures, and experiment protocols are documented. S0 verifies MESH-R1 with reproducible numerical checks and figures. Exploratory agent studies check both directions of feedback and assess learning, decisions, and trait transmission. Confirmatory comparisons, empirical validation, and independent review are pending. [Simulation studies](simulations/README.md) · [Results index](results/README.md)
 
 ## Citation and licensing
 

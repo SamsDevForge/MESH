@@ -1,6 +1,6 @@
 # Experiment registry
 
-The registry defines proposed scientific tests. S0 verifies the aggregate MESH-R1 equations. The EXP04.1 pilot checks the synthetic exposure intervention and measurement design. [S0 mathematical verification](README.md) · [EXP04.1 pilot protocol](protocols/exp04.1-pilot.md)
+The registry defines the research tests. Exploratory runs verify the aggregate equations, check the directional interventions, and evaluate the component mechanisms in synthetic worlds. [S0 mathematical verification](README.md) · [EXP04.1 pilot protocol](protocols/exp04.1-pilot.md) · [Milestone 3 protocols](protocols/milestone3.md)
 
 | Experiment | Prediction | Matched comparison and primary outcome |
 |---|---|---|

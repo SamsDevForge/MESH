@@ -67,7 +67,10 @@ def reproduce(population, mutation_rate, initial_expectation, rng, *, pairs=None
     """Sample a haploid parent per offspring, with optional pair eligibility."""
     pair_event = None
     if pairs is None:
-        parent = rng.integers(0, population.size, size=population.size)
+        if weights is None:
+            parent = rng.integers(0, population.size, size=population.size)
+        else:
+            parent = rng.choice(population.size, size=population.size, p=weights / weights.sum())
     else:
         if len(pairs) == 0:
             raise ValueError("fixed-size pairing reproduction requires an accepted encounter")

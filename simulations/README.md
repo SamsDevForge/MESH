@@ -28,6 +28,14 @@ Milestone 2 adds an encounter-to-offspring trace, a Wright–Fisher neutral cont
 python -m mesh_sim agent-pilot --config simulations/configurations/exp04.1-pilot.toml --out results/local/exp04.1-pilot
 ```
 
-Milestone 3 tests learning, behavioral mediation, and phenotype trajectories separately. It also requires an independently verified preference–trait comparator before the reciprocal model comparison.
+## Run the component studies
+
+Milestone 3 adds the S1–S3 component studies, the Kirkpatrick two-locus comparator, and the evaluation-to-population intervention for EXP04.2. [Study protocols and artifact index](protocols/milestone3.md)
+
+```sh
+python -m mesh_sim mechanisms --config simulations/configurations/milestone3.toml --out results/local/milestone3
+```
+
+Milestone 4 will test recovery across rivals, including worlds driven by shared context or cultural learning and held-out interventions. The component bundle provides separate checks for the two feedback links and a conventional comparator for those studies.
 
 Separate exploratory model development from confirmatory experiments. Use abstract nonhuman systems and independent ecological variables; never use real human identities or conditions as undesirable targets. Compare existing models, allow null and adverse effects, and report failures. Commit configuration, seeds, environment, code revision and analysis. The uncanny valley is not a required output of the foundational model.
