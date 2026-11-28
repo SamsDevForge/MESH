@@ -39,7 +39,9 @@ P04 is the central coupling; the other propositions investigate origins, compone
 | MESH-P05 | Feedback may have conditional demographic and lineage consequences. |
 | MESH-P06 | Contextual evaluation may generate nonlinear perceptual phenomena. |
 
-![Conceptual relationship of the six pillars. P04 is the centrepiece; the arrangement is not a historical timeline.](../../figures/02-pillars.svg){#fig-pillars width=95%}
+{{< pagebreak >}}
+
+![Conceptual relationship of the six pillars. P04 is the centrepiece; the arrangement is not a historical timeline.](../../figures/02-pillars.svg){#fig-pillars width=87%}
 
 # Evolutionary and developmental foundations
 
