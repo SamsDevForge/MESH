@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MESH · Perception path viewer</title>
+<style>
+  :root { background:#f3f6f7;color:#172a37;font:16px/1.5 "Geist",system-ui,sans-serif }
+  * { box-sizing:border-box }
+  main { width:min(990px,calc(100% - 2rem));margin:2.5rem auto }
+  h1 { margin:0;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.05em;line-height:1.05 }
+  p { color:#48606a;margin:.6rem 0 }
+  section { background:white;border:1px solid #cddae0;border-radius:12px;padding:1.2rem;margin-top:1.35rem }
+  .controls { display:flex;gap:.9rem;flex-wrap:wrap }
+  label { display:grid;gap:.25rem;font-weight:650;font-size:.88rem;max-width:100% }
+  select { border:1px solid #9bafb8;background:#fff;color:#172a37;border-radius:5px;font:inherit;padding:.5rem }
+  canvas { width:100%;height:300px;display:block;margin-top:1rem }
+  table { width:100%;border-collapse:collapse;margin-top:.85rem;font-variant-numeric:tabular-nums }
+  th,td { text-align:right;border-bottom:1px solid #e3ebee;padding:.35rem }
+  th:first-child,td:first-child { text-align:left }
+  output { display:block;color:#263c48;margin-top:.75rem }
+  @media (max-width:520px) {
+    main { width:calc(100% - 1rem);margin:1.5rem auto }
+    section { padding:.85rem }
+    .controls label { flex:1 1 100%;min-width:0 }
+    select { width:100% }
+    canvas { height:250px }
+    table { table-layout:fixed;font-size:.8rem }
+    th,td { padding:.35rem .15rem;overflow-wrap:anywhere }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Perception Path Viewer</h1>
+  <p>Inspect frozen evaluators on held-out synthetic stimulus paths. Switch to the manuscript formula to see its mathematical illustration.</p>
+  <section aria-label="Held-out response">
+    <div class="controls">
+      <label>Path<select id="path"></select></label>
+      <label>Task<select id="context"><option value="0">Ordinary task</option><option value="1">Synthetic replication</option></select></label>
+      <label>Evaluation<select id="model">
+        <option value="appraisal">Appraisal-augmented</option><option value="mismatch">Perceptual mismatch</option>
+        <option value="monotonic">Category-only</option><option value="illustrative">Manuscript formula</option>
+      </select></label>
+    </div>
+    <canvas id="chart" role="img" aria-label="Affinity across the four stimulus positions"></canvas>
+    <table aria-label="Current path measurements">
+      <thead><tr><th scope="col">Position</th><th scope="col">Resemblance</th><th scope="col">Discrepancy</th><th scope="col">Affinity</th></tr></thead>
+      <tbody id="values"></tbody>
+    </table>
+    <output id="result" aria-live="polite"></output>
+  </section>
+</main>
+<script type="application/json" id="data">__MESH_PATHS__</script>
+<script>
+const records = JSON.parse(document.querySelector("#data").textContent);
+const path = document.querySelector("#path");
+const context = document.querySelector("#context");
+const model = document.querySelector("#model");
+const canvas = document.querySelector("#chart");
+const values = document.querySelector("#values");
+const result = document.querySelector("#result");
+
+function pathLabel(name) {
+  if (name.startsWith("factorial_")) return "Discrepancy order " + name.split("_").at(-1).split("").join("–");
+  if (name.startsWith("resemblance_only")) return "Resemblance only · discrepancy level " + name.at(-1);
+  return name === "constant" ? "Constant stimulus" : "Discrepancy only";
+}
+
+for (const name of new Set(records.map(row => row.path))) {
+  const option = document.createElement("option");
+  option.value = name;
+  option.textContent = pathLabel(name);
+  path.append(option);
+}
+
+function draw() {
+  const row = records.find(item => item.model === model.value && item.path === path.value &&
+    item.context === Number(context.value));
+  const illustrative = model.value === "illustrative";
+  const affinity = [1, 2, 3, 4].map(position => row["affinity" + position]);
+  const {width, height} = canvas.getBoundingClientRect();
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale, scale);
+  ctx.font = "12px system-ui";
+  const left = 48, right = width - 16, top = 18, bottom = height - 38;
+  const low = illustrative ? -0.9 : -0.3;
+  const high = illustrative ? 1 : 0.7;
+  const X = position => left + position * (right - left) / 3;
+  const Y = number => bottom - (number - low) * (bottom - top) / (high - low);
+  ctx.fillStyle = "#48606a";
+  ctx.textAlign = "right";
+  for (let step = 0; step <= 4; step++) {
+    const level = low + (high - low) * step / 4;
+    ctx.strokeStyle = "#dce7e9";
+    ctx.beginPath(); ctx.moveTo(left, Y(level)); ctx.lineTo(right, Y(level)); ctx.stroke();
+    ctx.fillText(level.toFixed(2), left - 8, Y(level) + 4);
+  }
+  ctx.textAlign = "center";
+  ctx.strokeStyle = ctx.fillStyle = illustrative ? "#925000" : "#006a8d";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  affinity.forEach((value, index) => index ? ctx.lineTo(X(index), Y(value)) : ctx.moveTo(X(index), Y(value)));
+  ctx.stroke();
+  affinity.forEach((value, index) => {
+    ctx.beginPath(); ctx.arc(X(index), Y(value), 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillText(String(index + 1), X(index), bottom + 19);
+  });
+  values.replaceChildren(...affinity.map((value, index) => {
+    const tr = document.createElement("tr");
+    const k = index + 1;
+    for (const text of [String(k), row["x" + k].toFixed(3), row["d" + k].toFixed(3), value.toFixed(3)]) {
+      const td = document.createElement("td"); td.textContent = text; tr.append(td);
+    }
+    return tr;
+  }));
+  result.textContent = illustrative ? "Illustrative affinity in the manuscript’s model units." :
+    (row.joint_valley ? "Meets the joint rise, dip, and recovery criterion. " :
+      "Falls short of the joint rise, dip, and recovery criterion. ") +
+      "Affinity is predicted task success minus engagement cost.";
+}
+for (const select of [path, context, model]) select.addEventListener("change", draw);
+new ResizeObserver(draw).observe(canvas);
+draw();
+</script>
+</body>
+</html>

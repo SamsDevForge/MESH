@@ -45,7 +45,7 @@ The central question is whether explicitly modelling this reciprocal coupling yi
 
 ## Research status
 
-The foundational manuscript, reduced mathematical model, conceptual figures, and experiment protocols are documented. S0 verifies MESH-R1 with reproducible numerical checks and figures. Exploratory agent studies check both directions of feedback and compare P04 with rival models on unseen synthetic interventions. Empirical validation and independent review are pending. [Simulation studies](simulations/README.md) · [Results index](results/README.md)
+The foundational manuscript, reduced mathematical model, conceptual figures, and experiment protocols are documented. The synthetic studies verify MESH-R1, compare P04 with rivals on unseen interventions, and test lag, lineage persistence, and nonlinear affinity. Manuscript integration, empirical validation, and independent review are pending. [Simulation studies](simulations/README.md) · [Results index](results/README.md)
 
 ## Citation and licensing
 

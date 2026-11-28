@@ -1,0 +1,21 @@
+seed = 4050
+bootstrap_draws = 1200
+
+[lag]
+followup = 480
+short_window = 60
+tolerance = 0.015
+departure = 0.05
+finite_worlds = 120
+finite_size = 160
+
+[lineage]
+worlds = 160
+horizon = 72
+capacity = 160
+
+[perception]
+training_runs = 10
+trials = 2200
+discovery_families = 6
+test_families = 12

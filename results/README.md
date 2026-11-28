@@ -33,6 +33,14 @@ The reference run fit eight forecast structures to each of eight synthetic gener
 
 The output bundle includes the full matrix, family-specific errors and paired intervals, near-tie and sole-win counts, and both figures. The exact calibration budget and other settings are recorded in each bundle. [Reproduction commands](../simulations/README.md)
 
+## S5, EXP05.1, and EXP06.1 · Lag, lineage persistence, and synthetic affinity
+
+- **Lag and divergence.** From a shared start of 0.5, a 24-update shock and four-step delay produced temporary separation under moderate positive coupling. The gap stayed within tolerance after 86 updates with slow learning and after 38 updates with fast learning. A 60-update observation window missed the slow case's eventual convergence. Strong positive coupling produced two locally stable equilibrium branches under identical final conditions and a reference gap of 0.859. In the finite version, all 120 moderate-coupling pairs settled within tolerance by the extended horizon. Strong-coupling pairs retained a late mean census gap of about 0.81, while independent neutral drift produced about 0.20.
+- **Lineage persistence.** Relative to ecology alone, feedback changed mean survival through generation 72 by +2.23 generations when cooperation replenished resources (95% interval 0.53–4.06), zero in the neutral control, and −5.69 generations when cooperation incurred costs (−8.03 to −3.53). Relative to fixed cooperation, feedback had the opposite signs in the benefit and cost regimes. In the cost regime, founders of surviving feedback lineages had mean sensitivity 0.030 higher than the full founder sample (0.002–0.060).
+- **Synthetic affinity.** Perceptual mismatch and appraisal each met the joint rise, dip, and recovery criterion on the same two of 24 factorial paths in both contexts. The learned category-only model and constant-path control had zero qualifying paths. Adding the compatibility measurement lowered held-out log loss by 0.030 in the synthetic replication task (0.023–0.037) and gave a near-zero gain in the ordinary task. An independently measured compatibility gate improved task prediction under conditions where it affected outcomes. The two qualifying valleys were already present under the perceptual mismatch model.
+
+These are exploratory model results under the specified histories, resource processes, and synthetic task outcomes. The bundle includes lineage events, paired intervals, held-out response surfaces and contrast limits, and an offline perception viewer. [Extension protocols and assumptions](../simulations/protocols/milestone5.md) · [Reproduction command](../simulations/README.md)
+
 When experiments exist, retain configurations, seeds, source commit, environment information, raw outputs, analysis scripts and processed figures. Document failed runs, uncertainty, and negative findings. Distinguish simulated evidence from human or animal observations.
 
 

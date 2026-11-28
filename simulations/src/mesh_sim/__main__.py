@@ -26,6 +26,9 @@ def main():
     reciprocal.add_argument("--out", type=Path, required=True)
     reciprocal.add_argument("--refinement-budget", type=int, help="override the equal budget for a sensitivity run")
     reciprocal.add_argument("--generator-evaluation", type=float, help="change the synthetic action coupling")
+    extensions = commands.add_parser("extensions", help="run lag, persistence, and perception studies")
+    extensions.add_argument("--config", type=Path, required=True)
+    extensions.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "run":
@@ -47,10 +50,14 @@ def main():
             from .mechanisms import run_mechanisms
             run_mechanisms(args.config, args.out)
             print(f"Completed milestone 3 component studies: {args.out}")
-        else:
+        elif args.command == "reciprocal":
             from .reciprocal_study import run_reciprocal
             run_reciprocal(args.config, args.out, args.refinement_budget, args.generator_evaluation)
             print(f"Completed milestone 4 reciprocal comparison: {args.out}")
+        else:
+            from .extensions import run_extensions
+            run_extensions(args.config, args.out)
+            print(f"Completed milestone 5 extension studies: {args.out}")
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"mesh-sim: {error}\n")
 
