@@ -12,7 +12,7 @@ The [verified snapshot](../results/verified/summary.json) records the data used 
 
 ## How to reconstruct the audit
 
-Use an editable installation of the simulation package and the versioned settings described in the [simulation README](../simulations/README.md). For the exact provenance check, run each command at the source commit in the table. Put the eight result directories under one root and append `-published` to each name shown below. Separate checkouts let each run record its own clean revision. Each invocation uses a fresh output directory.
+Use an editable installation of the simulation package and the versioned settings described in the [simulation README](../simulations/README.md). Run each command from the equivalent source commit in the table. Archived manifests retain the original commit IDs. [Revision correspondence](source-revisions.md). Put the eight result directories under one root and append `-published` to each name shown below. Separate checkouts let each run record its own clean revision. Each invocation uses a fresh output directory.
 
 | Result directory stem | Run |
 |---|---|
