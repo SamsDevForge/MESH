@@ -10,6 +10,10 @@ Recorded from the author's discussions, November 2026. These are paraphrased pro
 6. The author questions whether corpse avoidance alone explains uncanny aversion, noting that emotional attachment to a deceased loved one can persist. This does not exclude simultaneous physical discomfort or mortality-related mechanisms.
 7. Populations or species lacking aversive sensitivity might, under some conditions, have had shorter persistence, potentially biasing observations toward surviving lineages. The reverse is also possible. No historical extinction is attributed to this mechanism on present evidence.
 
+## Comparative example
+
+The author raised flock aggression toward unusual-looking birds as a comparative example. Experiments in domestic hens and studies of poultry mortality provide context for that observation. [Comparative literature](../literature/review.md#cue-dependent-social-responses-in-animals)
+
 ## Attribution boundary
 
 MESH-UV is the working name for the integrated hypothesis. RETM (Reproductive Evaluation Threshold Mechanism), the affinity equation, model labels M0–M6, numerical scales, and experimental architecture were proposed during discussion and are provisional. They should not be attributed to the author as confirmed decisions until reviewed.

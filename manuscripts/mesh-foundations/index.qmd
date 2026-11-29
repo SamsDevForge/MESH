@@ -59,6 +59,10 @@ P03 requires an additional link from action to differential transmission of a he
 
 Affect, action and biological consequences are distinct. Unequal costs of errors under uncertainty can explain some disproportionately cautious responses [@nesse2005]. False positives can be costly, and subjective deviation is not objective risk. Reproductive decisions can change trait frequencies without implying adaptive improvement [@lande1981; @kirkpatrick1982; @koeslag1994]. The original historical proposal concerns possible changes in trait prevalence through social and reproductive outcomes; it does not establish disappearance of any specific variant.
 
+Domestic laying hens provide an example of cue-dependent social harm. Experimentally changing the appearance of familiar birds temporarily increased aggression toward the altered flock members. Separate poultry studies found that damaged feathers attracted severe pecking and documented deaths from cannibalistic pecking under some housing conditions. A general mortality claim about unusual-looking birds would require individual survival data across flock settings and species [@campderrich2017; @mcadie2000; @kjaer2002].
+
+Experiments with Harris's sparrows link social challenges to the relation between plumage signals and behaviour. Honey bee guards also showed altered aggression after experimental changes to nestmates' chemical profiles. In the ant *Lasius neglectus*, workers killed infected pupae in response to infection-associated chemical cues, reducing onward fungal transmission in the experiment. These studies point to distinct variables to measure in an evolutionary test, including status, familiarity, actual infection, and the survival or reproduction of the individual receiving the response [@rohwer1978; @dani2005; @pull2018].
+
 ![Conceptual separation of evaluation, behaviour and independently measured outcomes.](../../figures/04-behaviour-selection.svg){#fig-behaviour-selection width=95%}
 
 # P04: Reciprocal dynamics

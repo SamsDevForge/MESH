@@ -16,6 +16,19 @@ This is a targeted, non-systematic synthesis. Prior bibliographic notes remain i
 
 See the dedicated [originality and comparison assessment](originality-assessment.md) for the nine-framework comparison, claim hierarchy and targeted verification log.
 
+## Cue-dependent social responses in animals
+
+The strongest direct flock evidence comes from domestic laying hens. Changing the appearance of familiar birds increased aggression toward recently altered group members in the short term. Groups reared with stable mixtures of appearances supplied a comparison, and the increase declined over later observation periods. A separate experiment found that damaged feathers attracted more severe pecking and reported cannibalistic pecking in half of the experimental groups. Free-range poultry studies also recorded deaths from cannibalistic pecking. These findings support a context-dependent route from a changed cue or existing feather damage to social harm. The reported group outbreaks and mortality have different denominators. A claim of near-universal killing across bird flocks would require comparative individual survival data. [Appearance experiment](https://doi.org/10.1371/journal.pone.0188931) · [Feather-damage experiment](https://doi.org/10.1016/S0168-1591%2800%2900107-6) · [Free-range mortality study](https://doi.org/10.1016/S0168-1591%2801%2900209-X)
+
+| Species | Experimental finding | Relevance to MESH |
+|---|---|---|
+| Harris's sparrow (*Zonotrichia querula*) | Subordinates with plumage darkened to signal higher rank received social challenges in earlier dyeing trials. A follow-up found that altering both plumage and behaviour could increase rank | The response can depend on agreement between a status signal and the bearer's behaviour. [Rohwer and Rohwer (1978)](https://doi.org/10.1016/0003-3472%2878%2990090-8) |
+| Western honey bee (*Apis mellifera*) | Changing the surface chemical profile of nestmate foragers affected aggression by hive guards. The response depended on the chemical treatment | Tests a chemical recognition cue and an attack response. [Dani et al. (2005)](https://doi.org/10.1093/chemse/bji040) |
+| Invasive garden ant (*Lasius neglectus*) | Workers detected chemical cues associated with infection and killed infected pupae. The response reduced onward fungal transmission in the experiment | Tests a lethal response to independently established infection in a social insect colony. [Pull et al. (2018)](https://doi.org/10.7554/eLife.32073) |
+| Zebrafish (*Danio rerio*) | Early social experience with a pigment pattern affected later choice of shoal | Tests learned visual affiliation. The measured outcome was time spent near prospective shoalmates. [Engeszer et al. (2004)](https://doi.org/10.1016/j.cub.2004.04.042) |
+
+For P02 and P03, distinguish familiarity, status signals, injury, and infection before testing whether a cue changes treatment by group members. A further test would measure survival or reproduction and establish whether the affected variation is heritable. For P06, a valley claim requires a dip and recovery along a defined resemblance path. The studies above measured social challenges, aggression, injury, disease transmission, or affiliation. EXP06.3 tests a supplied avoidance rule in synthetic agents and measures the outcomes of the individuals expressing it. [Ecology protocol](../simulations/protocols/uv-ecology-followup.md)
+
 ## Novelty criterion
 
 Explicitly specify a coupled affect–expectation–behaviour–population model, measure its links separately, and show a reproducible predictive improvement over existing preference–trait, learning, gene–culture and eco-evolutionary models. The label MESH is not evidence of scientific originality.
