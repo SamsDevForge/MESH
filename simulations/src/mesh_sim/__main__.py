@@ -32,6 +32,9 @@ def main():
     survival = commands.add_parser("uv-survival", help="pilot heritable near-match avoidance in three synthetic species")
     survival.add_argument("--config", type=Path, required=True)
     survival.add_argument("--out", type=Path, required=True)
+    controls = commands.add_parser("uv-survival-controls", help="compare near-match avoidance with matched caution")
+    controls.add_argument("--config", type=Path, required=True)
+    controls.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "run":
@@ -61,10 +64,14 @@ def main():
             from .extensions import run_extensions
             run_extensions(args.config, args.out)
             print(f"Completed milestone 5 extension studies: {args.out}")
-        else:
+        elif args.command == "uv-survival":
             from .uv_survival import run_study
             run_study(args.config, args.out)
             print(f"Completed EXP06.3 survival pilot: {args.out}")
+        else:
+            from .uv_controls import run_controls
+            run_controls(args.config, args.out)
+            print(f"Completed EXP06.3 behavior controls: {args.out}")
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"mesh-sim: {error}\n")
 

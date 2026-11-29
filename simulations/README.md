@@ -54,6 +54,12 @@ For the separate multispecies experiment on heritable near-match avoidance, run 
 python -m mesh_sim uv-survival --config simulations/configurations/uv-survival-pilot.toml --out results/local/uv-survival-pilot
 ```
 
+To compare the valley rule with contact-matched general caution and shuffled cues, run the [behavioral controls](protocols/uv-survival.md#behavioral-controls).
+
+```sh
+python -m mesh_sim uv-survival-controls --config simulations/configurations/uv-survival-controls.toml --out results/local/uv-survival-controls
+```
+
 Milestone 5 studies lag and divergence, lineage persistence, and nonlinear responses to independently varied resemblance and discrepancy. [Extension protocols](protocols/milestone5.md)
 
 ```sh

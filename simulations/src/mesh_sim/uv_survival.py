@@ -45,8 +45,24 @@ class Config:
                 raise ValueError(f"{name} must be a finite probability")
 
 
-def approach(look, carrier, warning, penalty):
-    return np.clip(APPROACH[look] - penalty * (carrier & (look == 2)) - 0.32 * warning, 0, 1)
+def approach(look, carrier, warning, penalty, *, near_cue=None, caution_scale=None):
+    if caution_scale is not None:
+        base = np.clip(APPROACH[look] - 0.32 * warning, 0, 1)
+        return base * np.where(carrier, caution_scale, 1)
+    near = look == 2 if near_cue is None else near_cue
+    return np.clip(APPROACH[look] - penalty * (carrier & near) - 0.32 * warning, 0, 1)
+
+
+@dataclass(frozen=True)
+class Encounter:
+    look: np.ndarray
+    near_cue: np.ndarray
+    warning: np.ndarray
+    peer: np.ndarray
+    possible: np.ndarray
+    designated: np.ndarray
+    willing: np.ndarray
+    contact: np.ndarray
 
 
 def founder_roles(config, world):
@@ -75,7 +91,7 @@ def matches(alive, species, eligible, parent_rank, slot_rank, resource_budget):
     return parents[funded], newborns[funded]
 
 
-def simulate(config, world, setting, variant):
+def simulate(config, world, setting, variant, *, caution_scale=None, cue_schedule=None, trace=None):
     disease, conflict = SETTINGS[setting]
     roles = founder_roles(config, world)
     n = len(roles)
@@ -109,8 +125,12 @@ def simulate(config, world, setting, variant):
         pair_index = np.minimum(slots, peer)
         danger = conflict & ~same & (danger_draw[pair_index] < 0.36)
         warning = (danger & (threat_signal < 0.60)) | (ill & (illness_signal < 0.55))[peer]
-        willing = consent_draw < approach(look, implanted[label], warning, config.near_match_penalty)
+        near_cue = look == 2 if cue_schedule is None else cue_schedule[tick - 1] == 2
+        willing = consent_draw < approach(look, implanted[label], warning, config.near_match_penalty,
+                                          near_cue=near_cue, caution_scale=caution_scale)
         contact = possible & willing & willing[peer]
+        if trace is not None:
+            trace.append(Encounter(look, near_cue, warning, peer, possible, roles[label] == "focal", willing, contact))
         fight, safe = contact & danger, contact & ~danger
         acquired = disease & contact & ~ill & ill[peer] & (transfer < 0.30)
         cleared = ill & (clear_draw < 0.18)
