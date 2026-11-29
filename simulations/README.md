@@ -60,6 +60,15 @@ To compare the valley rule with contact-matched general caution and shuffled cue
 python -m mesh_sim uv-survival-controls --config simulations/configurations/uv-survival-controls.toml --out results/local/uv-survival-controls
 ```
 
+## Run the ecological follow-up
+
+The [follow-up protocol](protocols/uv-ecology-followup.md) specifies six ecologies and tests repeated introductions in two of them. Run the simulation and the independent audit from the repository root.
+
+```sh
+python -m mesh_sim uv-survival-ecology --config simulations/configurations/uv-ecology-followup.toml --out results/local/uv-ecology-followup --workers 6
+python -m mesh_sim uv-survival-audit --run results/local/uv-ecology-followup
+```
+
 Milestone 5 studies lag and divergence, lineage persistence, and nonlinear responses to independently varied resemblance and discrepancy. [Extension protocols](protocols/milestone5.md)
 
 ```sh

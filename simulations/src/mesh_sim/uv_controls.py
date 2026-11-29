@@ -11,7 +11,7 @@ from scipy.optimize import brentq
 
 from .agent_pilot import stream
 from .study import checksum, source_metadata, write_csv, write_json
-from .uv_survival import Config, MEASURES, SETTINGS, approach, estimate, simulate
+from .uv_survival import Config, MEASURES, REFERENCE, SETTINGS, approach, estimate, simulate
 
 
 ARMS = ("baseline", "valley", "caution", "shuffled")
@@ -20,7 +20,7 @@ CONTRASTS = (("valley", "baseline"), ("caution", "baseline"),
 CALIBRATION_TOLERANCE = 1e-10
 
 
-def calibration(config):
+def calibration(config, *, ecology=REFERENCE, registry_factory=None):
     """Match expected mutual contact per designated opportunity in baseline traces."""
     counts = 0
     valley_sum = 0.0
@@ -28,7 +28,9 @@ def calibration(config):
     for world in range(config.worlds):
         for setting in SETTINGS:
             trace = []
-            simulate(config, world, setting, False, trace=trace)
+            registry = None if registry_factory is None else registry_factory(config, world)
+            simulate(config, world, setting, False, trace=trace, ecology=ecology,
+                     registry=registry, species_events=False)
             for event in trace:
                 focal = event.possible & event.designated
                 base = approach(event.look, False, event.warning, config.near_match_penalty)
@@ -77,12 +79,13 @@ def behavior_counts(trace):
     return curves, near_cues, aligned
 
 
-def evaluate(config, scale):
+def evaluate(config, scale, *, ecology=REFERENCE):
     worlds, founders, response = [], [], []
     for world in range(config.worlds):
         for setting in SETTINGS:
             base_trace = []
-            _, base_founders = simulate(config, world, setting, False, trace=base_trace)
+            _, base_founders = simulate(config, world, setting, False, trace=base_trace,
+                                        ecology=ecology, species_events=False)
             schedule = shuffle_schedule(base_trace, config.seed, world)
             for arm in ARMS:
                 if arm == "baseline":
@@ -91,7 +94,8 @@ def evaluate(config, scale):
                     trace = []
                     _, records = simulate(config, world, setting, True, trace=trace,
                                           caution_scale=scale if arm == "caution" else None,
-                                          cue_schedule=schedule if arm == "shuffled" else None)
+                                          cue_schedule=schedule if arm == "shuffled" else None,
+                                          ecology=ecology, species_events=False)
                 focal = [row for row in records if row["role"] == "focal"]
                 keys = dict(world=world, setting=setting, arm=arm)
                 founders.extend({**keys, **row} for row in focal)
