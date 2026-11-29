@@ -81,3 +81,24 @@ The table gives the paired change in restricted founder survival in ticks. Paren
 With both pressures, founders with the valley response had 0.12 fewer conflict encounters than those with general caution (95% interval −0.17 to −0.08). Their lineages were 1.82 percentage points more likely to be present at the horizon (−0.90 to +4.71). Realized mutual contact was 0.75 percentage points lower than under caution (−1.92 to +0.45) and 2.10 points lower than with shuffled cues (−3.21 to −1.04). Those residual contact differences limit attribution of the survival effect to where the dip occurs.
 
 Two clean executions matched byte for byte. The [control bundle](verified/uv-survival-controls.zip) includes the frozen calibration, raw founder outcomes, opportunities by resemblance, and paired summaries. The 12,288 paired differences and 128 means were independently reconstructed from the records. Archive SHA-256 is `ca2a7be1de63f3cfeffcb53fc7c32fd3821f5b9ff749be81072c3981029deecd`. [Control source](https://github.com/SamsDevForge/MESH/commit/4d45842d6939884d2230c2d24cc1e5d9514fc1a2) · [Behavioral protocol](../simulations/protocols/uv-survival.md#behavioral-controls)
+
+### Ecological sensitivity and repeated introductions
+
+The follow-up generated 320 evaluation worlds in each of six ecologies. The pulse estimates use 316 paired worlds in each setting. Four worlds had no pulse introductions. The repeated-introduction estimates use 272 to 295 paired worlds, depending on the ecology and pressure setting. The primary survival comparison met the 0.10-tick Monte Carlo standard error target in all settings. [Protocol and decision rule](../simulations/protocols/uv-ecology-followup.md)
+
+The table gives valley minus calibrated general caution with both illness and conflict present. Survival is in model ticks, offspring are per individual, and lineage presence is the probability of any descendant or the original individual at the census. Parentheses give pointwise 95% paired world-bootstrap intervals.
+
+| Ecology and schedule | Survival, ticks | Direct offspring | Lineage presence, percentage points |
+|---|---:|---:|---:|
+| Reference pulse | +0.231 (+0.109, +0.367) | +0.021 (−0.001, +0.044) | +2.49 (+1.20, +3.77) |
+| Convergent appearance pulse | +0.415 (+0.239, +0.612) | +0.048 (+0.017, +0.084) | +2.46 (+0.81, +4.27) |
+| Cue-independent conflict pulse | +0.128 (+0.001, +0.262) | +0.004 (−0.020, +0.029) | +0.62 (−0.65, +1.86) |
+| Scarce recruitment pulse | +0.217 (+0.098, +0.352) | +0.006 (−0.013, +0.027) | +1.70 (+0.33, +3.09) |
+| Lower safe-contact benefit pulse | +0.237 (+0.116, +0.374) | +0.029 (+0.008, +0.050) | +2.51 (+1.21, +4.00) |
+| Longer follow-up pulse | +0.287 (+0.123, +0.464) | +0.015 (−0.009, +0.040) | +1.71 (+0.12, +3.32) |
+| Reference repeated | +0.002 (−0.092, +0.086) | −0.001 (−0.030, +0.028) | +0.40 (−1.47, +2.22) |
+| Cue-independent conflict repeated | −0.008 (−0.104, +0.074) | +0.004 (−0.026, +0.035) | +0.50 (−1.29, +2.44) |
+
+With conflict alone or with both pressures, all six pulse survival estimates were positive. Each interval crossed the +0.25-tick decision margin, leaving the practical effect unresolved. Illness-only pulse intervals and all repeated-introduction survival intervals were within ±0.25 ticks. The repeated comparison uses a 12-tick age-matched follow-up and conditions on eligible newborn pairs in both arms. Changes in who is born and the shorter follow-up limit comparisons with the pulse.
+
+The [follow-up archive](verified/uv-ecology-followup.zip) contains 49 checksummed files, including the complete repeated-introduction life histories and paired outcome tables. Two clean runs with different worker counts matched byte for byte. The independent audit checked 162,246 cohort records, 68,364 paired vectors, and 1,344 summary rows. Archive SHA-256 is `9230f658a3bc24aa62f82999e6ace6918503ca2dfa3a3407ec923d164ca44649`. [Run and audit commands](../simulations/README.md#run-the-ecological-follow-up) · [Evaluation source](https://github.com/SamsDevForge/MESH/commit/3501de30db2606f1a21c6eca496bffd57cb052cd)
