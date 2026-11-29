@@ -22,6 +22,31 @@ MEASURES = ("survival_ticks", "direct_offspring", "lineage_ticks", "lineage_pres
 
 
 @dataclass(frozen=True)
+class Ecology:
+    look_cdf: tuple = tuple(map(tuple, LOOK_CDF))
+    shared_birth_budget: int | None = None
+    safe_contact_bonus: float = 0.32
+    conflict_probability: float = 0.36
+    conflict_within_species: bool = False
+
+    def __post_init__(self):
+        cuts = np.asarray(self.look_cdf)
+        if (cuts.shape != (3, 3) or not np.all((0 <= cuts) & (cuts <= 1))
+                or np.any(np.diff(cuts, axis=1) < 0)):
+            raise ValueError("Each of the three appearance distributions requires three ordered cutoffs")
+        if self.shared_birth_budget is not None and (
+                type(self.shared_birth_budget) is not int or self.shared_birth_budget < 0):
+            raise ValueError("shared_birth_budget must be a nonnegative integer")
+        if not 0 <= self.safe_contact_bonus <= 0.92 or not 0 <= self.conflict_probability <= 1:
+            raise ValueError("Ecology probabilities are out of range")
+        if type(self.conflict_within_species) is not bool:
+            raise ValueError("conflict_within_species must be a boolean")
+
+
+REFERENCE = Ecology()
+
+
+@dataclass(frozen=True)
 class Config:
     seed: int
     worlds: int
@@ -91,7 +116,8 @@ def matches(alive, species, eligible, parent_rank, slot_rank, resource_budget):
     return parents[funded], newborns[funded]
 
 
-def simulate(config, world, setting, variant, *, caution_scale=None, cue_schedule=None, trace=None):
+def simulate(config, world, setting, variant, *, caution_scale=None, cue_schedule=None, trace=None,
+             ecology=REFERENCE, registry=None, species_events=True):
     disease, conflict = SETTINGS[setting]
     roles = founder_roles(config, world)
     n = len(roles)
@@ -100,19 +126,23 @@ def simulate(config, world, setting, variant, *, caution_scale=None, cue_schedul
     label = slots.copy()  # founder of each occupant's clonal lineage
     alive = np.ones(n, dtype=bool)
     original = alive.copy()
-    implanted = (roles == "focal") & variant
+    designated_labels = roles == "focal"
+    implanted = designated_labels & variant
     rng = stream(config.seed, 811, world)
     ill = (rng.random(n) < 0.10) & disease
     condition = rng.random(n) < 0.07
     counts = {name: np.zeros(n, dtype=int) for name in MEASURES}
     events = []
+    look_cdf = np.asarray(ecology.look_cdf)
+    budget = max(1, n // 12) if ecology.shared_birth_budget is None else ecology.shared_birth_budget
     # Each tick consumes the same slot-indexed draws in every paired arm and setting.
     for tick in range(1, config.ticks + 1):
         (pair_rank, look_draw, danger_draw, threat_signal, illness_signal, consent_draw,
          transfer, clear_draw, onset_draw, consequence_draw, death_draw, birth_draw,
          parent_rank, slot_rank) = rng.random((14, n))
-        counts["survival_ticks"] += original
-        counts["lineage_ticks"] += np.bincount(label[alive], minlength=n) > 0
+        if registry is None:
+            counts["survival_ticks"] += original
+            counts["lineage_ticks"] += np.bincount(label[alive], minlength=n) > 0
         ordered = np.argsort(pair_rank).reshape(-1, 2)
         peer = np.empty(n, dtype=int)
         peer[ordered[:, 0]], peer[ordered[:, 1]] = ordered[:, 1], ordered[:, 0]
@@ -120,40 +150,49 @@ def simulate(config, world, setting, variant, *, caution_scale=None, cue_schedul
         same = species == species[peer]
         # Species 0 and 1 resemble each other more often than either resembles species 2.
         kind = np.where(same, 0, np.where((species != 2) & (species[peer] != 2), 1, 2))
-        look = (look_draw[:, None] >= LOOK_CDF[kind]).sum(axis=1)
+        look = (look_draw[:, None] >= look_cdf[kind]).sum(axis=1)
         look = np.where(condition[peer] & (look == 3), 2, look)
         pair_index = np.minimum(slots, peer)
-        danger = conflict & ~same & (danger_draw[pair_index] < 0.36)
+        danger = conflict & (~same | ecology.conflict_within_species) & (
+            danger_draw[pair_index] < ecology.conflict_probability)
         warning = (danger & (threat_signal < 0.60)) | (ill & (illness_signal < 0.55))[peer]
         near_cue = look == 2 if cue_schedule is None else cue_schedule[tick - 1] == 2
-        willing = consent_draw < approach(look, implanted[label], warning, config.near_match_penalty,
+        designated = designated_labels[label] if registry is None else registry.origin >= 0
+        willing = consent_draw < approach(look, designated & variant, warning, config.near_match_penalty,
                                           near_cue=near_cue, caution_scale=caution_scale)
         contact = possible & willing & willing[peer]
         if trace is not None:
-            trace.append(Encounter(look, near_cue, warning, peer, possible, roles[label] == "focal", willing, contact))
+            trace.append(Encounter(look, near_cue, warning, peer, possible, designated, willing, contact))
         fight, safe = contact & danger, contact & ~danger
         acquired = disease & contact & ~ill & ill[peer] & (transfer < 0.30)
         cleared = ill & (clear_draw < 0.18)
         independent_onset = alive & ~condition & (onset_draw < 0.015)
         later_onset = cleared & ~condition & ~independent_onset & (consequence_draw < 0.10)
-        counts["conflicts"] += original & fight
-        counts["safe_contacts"] += original & safe
-        counts["new_illnesses"] += original & acquired
+        if registry is None:
+            counts["conflicts"] += original & fight
+            counts["safe_contacts"] += original & safe
+            counts["new_illnesses"] += original & acquired
 
         start = alive.copy()
         was_ill, had_condition = ill.copy(), condition.copy()
         death = alive & (death_draw < 0.055 + 0.18 * fight + 0.10 * ill + 0.015 * condition)
         alive &= ~death
-        eligible = alive & (birth_draw < 0.08 + 0.32 * safe)
-        parents, babies = matches(alive, species, eligible, parent_rank, slot_rank, max(1, n // 12))
-        counts["direct_offspring"][parents] += original[parents]
-        original &= alive
+        eligible = alive & (birth_draw < 0.08 + ecology.safe_contact_bonus * safe)
+        parents, babies = matches(alive, species, eligible, parent_rank, slot_rank, budget)
+        if registry is not None:
+            registry.step(tick, death, parents, babies, acquired, fight)
+        else:
+            counts["direct_offspring"][parents] += original[parents]
+            original &= alive
         next_ill = (ill & ~cleared) | acquired
         next_condition = condition | independent_onset | later_onset
         ill = alive & next_ill
         condition = alive & next_condition
         alive[babies] = True
         label[babies] = label[parents]
+        if not species_events:
+            continue
+        carriers = implanted[label] if registry is None else (registry.origin >= 0) & variant
         for group in range(3):
             local = species == group
             def total(mask):
@@ -173,8 +212,10 @@ def simulate(config, world, setting, variant, *, caution_scale=None, cue_schedul
                                independent_onsets=total(independent_onset), post_illness_onsets=total(later_onset),
                                condition_start=total(had_condition), condition_deaths=total(death & next_condition),
                                condition_end=total(condition),
-                               carriers_end=total(alive & implanted[label])))
+                               carriers_end=total(alive & carriers)))
 
+    if registry is not None:
+        return events, []
     desc = np.bincount(label[alive], minlength=n)
     counts["lineage_present"] = (desc > 0).astype(int)
     founders = [dict(founder=i, species=int(species[i]), family=i // 2, role=str(roles[i]),

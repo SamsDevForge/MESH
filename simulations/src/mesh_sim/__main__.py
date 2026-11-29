@@ -35,6 +35,12 @@ def main():
     controls = commands.add_parser("uv-survival-controls", help="compare near-match avoidance with matched caution")
     controls.add_argument("--config", type=Path, required=True)
     controls.add_argument("--out", type=Path, required=True)
+    ecology = commands.add_parser("uv-survival-ecology", help="test the survival rule in alternative ecologies")
+    ecology.add_argument("--config", type=Path, required=True)
+    ecology.add_argument("--out", type=Path, required=True)
+    ecology.add_argument("--workers", type=int, default=1)
+    audit = commands.add_parser("uv-survival-audit", help="recalculate the follow-up results from event records")
+    audit.add_argument("--run", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "run":
@@ -68,10 +74,17 @@ def main():
             from .uv_survival import run_study
             run_study(args.config, args.out)
             print(f"Completed EXP06.3 survival pilot: {args.out}")
-        else:
+        elif args.command == "uv-survival-controls":
             from .uv_controls import run_controls
             run_controls(args.config, args.out)
             print(f"Completed EXP06.3 behavior controls: {args.out}")
+        elif args.command == "uv-survival-ecology":
+            from .uv_ecology import run_followup
+            run_followup(args.config, args.out, args.workers)
+            print(f"Completed EXP06.3 ecology comparisons: {args.out}")
+        else:
+            from .uv_ecology_audit import audit
+            audit(args.run)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"mesh-sim: {error}\n")
 
