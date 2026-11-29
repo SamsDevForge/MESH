@@ -40,6 +40,8 @@ Equations @eq-affinity and @eq-threshold can produce nonlinear patterns by const
 
 Reproductive appraisal concerns perceived reproductive relevance. Lewkowicz and Ghazanfar measured infants' looking preferences for human and avatar faces [@lewkowicz2012]. Diel and Lewis measured ratings of facial distortions and tested experimentally trained observers with novel objects [@diel2022; @diel2022expertise]. These studies motivate developmental and perceptual alternatives. The outcomes cover different constructs, including looking time and rated uncanniness. H06.1 concerns dip and recovery on held-out synthetic stimuli. H06.2 calls for independently measuring reproductive relevance in appropriate adult contexts alongside perceptual alternatives and separate measures of affinity, eeriness, disgust, and attractiveness.
 
+Responses to altered conspecific cues also occur in contexts outside mate appraisal. Domestic hens directed more aggression toward recently altered flock members, and early experience with different pigment patterns changed shoal preferences in zebrafish. These experiments measured aggression and affiliation. Evidence for a valley would require measuring a dip and recovery across graded resemblance [@campderrich2017; @engeszer2004].
+
 # Held-out synthetic perception study
 
 ## Design and criterion

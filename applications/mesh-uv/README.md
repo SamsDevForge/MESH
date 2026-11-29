@@ -35,6 +35,8 @@ Expectations depend on context, prior exposure, developmental history and observ
 
 Signal-detection theory offers a possible account of disproportionate responses to uncertain cues; it does not establish that an uncanny stimulus indicates genuine risk.
 
+Domestic-hen aggression following a change in appearance and learned zebrafish shoal preferences provide comparative evidence that social responses can depend on prior experience with visual cues. A response along a graded resemblance path would be needed to test for a valley. [Comparative experiments](../../literature/review.md#cue-dependent-social-responses-in-animals)
+
 ## Distinguishing predictions
 
 Independently vary resemblance, within-category discrepancy, familiarity and context. Measure affinity, eeriness, perceived danger and reproductive relevance separately, with appropriate adult participants and synthetic stimuli. Compare against expertise, configural processing and perceptual mismatch. Test whether reproductive relevance explains additional variance or out-of-sample predictions after those controls. Responses in infants, nonsexual contexts and to objects must not be explained by ad hoc reproductive labels. Use held-out stimuli, preregistered criteria and null/negative outcomes.

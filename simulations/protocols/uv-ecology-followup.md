@@ -21,6 +21,11 @@ The illness process uses the same abstract transition rules in every row.
 | Lower safe-contact benefit | The increase in recruitment eligibility from safe contact falls from 0.32 to 0.16 | Pulse |
 | Longer follow-up | The horizon increases from 24 to 40 ticks | Pulse |
 
+The domestic-hen experiments count aggression or pecks received by birds with
+altered cues. EXP06.3 measures survival and reproduction of simulated
+individuals whose own approach rule changes. The two comparisons assign the
+behavior and its consequences to different roles in the interaction. [Animal experiments](../../literature/review.md#cue-dependent-social-responses-in-animals)
+
 In each ecology and schedule, 32 discovery worlds determine the general-caution
 scale by matching the expected mutual contact rate of the valley rule. The
 scale stays fixed across the four pressure settings in 320 separate evaluation
