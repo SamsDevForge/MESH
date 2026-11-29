@@ -61,6 +61,23 @@ Each entry below is the mean change for designated founders relative to their ba
 | Conflict only | +0.49 (+0.19, +0.85) | −0.051 (−0.092, −0.015) | −1.35 (−5.29, +2.22) |
 | Both pressures | +0.49 (+0.20, +0.83) | −0.017 (−0.070, +0.046) | −0.56 (−5.00, +3.70) |
 
-Under conflict alone, designated founders experienced 0.23 fewer conflicts and 0.70 fewer safe contacts on average. They lived longer and produced fewer offspring. With both pressures present, the interval for lineage presence spans gains and losses. Illness alone produced zero observed change in average founder survival in this seed block. The experiment tests the supplied near-match response in this ecology. Its specificity relative to a generally cautious rule is the next planned comparison.
+Under conflict alone, designated founders experienced 0.23 fewer conflicts and 0.70 fewer safe contacts on average. They lived longer and produced fewer offspring. With both pressures present, the interval for lineage presence spans gains and losses. Illness alone produced zero observed change in average founder survival in this seed block.
 
-The [complete pilot bundle](verified/uv-survival-pilot.zip) contains 36,864 founder records, 27,648 species-by-tick records, per-world contrasts, both summary tables, the configuration and the source manifest. Two clean runs produced byte-identical tables. All reported paired means were separately reconstructed from the founder records. Archive SHA-256 is `026e110c66ce6518ca5bb0012d757b1cc59c356886920cbcc3648a3ebfdcfc6d`. [Simulation source at 89413ef](https://github.com/SamsDevForge/MESH/commit/cffcf778c1bcef23b1cc8655cb2626c6f70c73a9) · [Protocol](../simulations/protocols/uv-survival.md)
+The [complete pilot bundle](verified/uv-survival-pilot.zip) contains 36,864 founder records, 27,648 species-by-tick records, per-world contrasts, both summary tables, the configuration and the source manifest. Two clean runs produced byte-identical tables. All reported paired means were separately reconstructed from the founder records. Archive SHA-256 is `026e110c66ce6518ca5bb0012d757b1cc59c356886920cbcc3648a3ebfdcfc6d`. [Equivalent pilot source](https://github.com/SamsDevForge/MESH/commit/cffcf778c1bcef23b1cc8655cb2626c6f70c73a9) · [Protocol](../simulations/protocols/uv-survival.md)
+
+### Behavioral controls
+
+On 9,123 designated opportunities in the discovery panel, expected mutual contact was 36.96% for both the valley rule and the general-caution rule. The fitted rule multiplied ordinary approach probabilities by 0.8022. Its setting was fixed before evaluation. All 96 evaluation worlds had introductions. In evaluation, 2,827 of 8,210 shuffled dip cues coincided with an actual near-match. All 8,170 valley dip cues coincided with a near-match.
+
+The table gives the paired change in restricted founder survival in ticks. Parentheses give exploratory 95% intervals across worlds.
+
+| Environment | Valley compared with caution | Valley compared with shuffled cues |
+|---|---:|---:|
+| Neither pressure | 0.00 (0.00, 0.00) | 0.00 (0.00, 0.00) |
+| Illness only | +0.10 (0.00, +0.31) | +0.10 (0.00, +0.31) |
+| Conflict only | +0.24 (−0.03, +0.52) | +0.33 (+0.09, +0.62) |
+| Both pressures | +0.28 (+0.02, +0.59) | +0.35 (+0.12, +0.65) |
+
+With both pressures, founders with the valley response had 0.12 fewer conflict encounters than those with general caution (95% interval −0.17 to −0.08). Their lineages were 1.82 percentage points more likely to be present at the horizon (−0.90 to +4.71). Realized mutual contact was 0.75 percentage points lower than under caution (−1.92 to +0.45) and 2.10 points lower than with shuffled cues (−3.21 to −1.04). Those residual contact differences limit attribution of the survival effect to where the dip occurs.
+
+Two clean executions matched byte for byte. The [control bundle](verified/uv-survival-controls.zip) includes the frozen calibration, raw founder outcomes, opportunities by resemblance, and paired summaries. The 12,288 paired differences and 128 means were independently reconstructed from the records. Archive SHA-256 is `ca2a7be1de63f3cfeffcb53fc7c32fd3821f5b9ff749be81072c3981029deecd`. [Control source](https://github.com/SamsDevForge/MESH/commit/4d45842d6939884d2230c2d24cc1e5d9514fc1a2) · [Behavioral protocol](../simulations/protocols/uv-survival.md#behavioral-controls)
