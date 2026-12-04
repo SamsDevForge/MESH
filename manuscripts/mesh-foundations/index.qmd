@@ -1,6 +1,6 @@
 ---
 title: "The Multilevel Evolutionary Selection Hypothesis: A Framework for Affective Evaluation, Phenotypic Evolution, and Lineage Persistence"
-author: "SamsDevForge (academic author metadata pending)"
+author: "Shrisamarth Tonmare"
 abstract: |
   MESH proposes reciprocal dynamics between affective evaluation, behavioural decisions and population characteristics. We formulate six propositions, verify a reduced mathematical model, and compare eight forecast structures on unseen synthetic interventions. The reciprocal forecast was the sole winner in 98 of 120 reference reciprocal worlds and 32 of 120 weaker-coupling worlds. It also won some shared-context worlds. In a separate demographic model, feedback increased or decreased restricted mean survival depending on the ecological costs and benefits of cooperation. These results identify conditions under which the proposed mechanism can be distinguished in simulation. Its biological relevance is an empirical question.
 bibliography: ../../literature/references.bib
@@ -243,7 +243,7 @@ MESH investigates how evaluation can be a product and mediator of evolutionary c
 
 # Declarations
 
-Funding, conflicts, academic authorship, and affiliation are pending confirmation. The reported data come from versioned synthetic simulations. Source revisions, raw artifact checksums, and analysis are recorded in the [computational audit](../../research-notes/computational-audit.md). AI assisted manuscript drafting and organization. Author review and full literature verification remain necessary.
+Funding, conflicts, and affiliation are pending confirmation. The reported data come from versioned synthetic simulations. Source revisions, raw artifact checksums, and analysis are recorded in the [computational audit](../../research-notes/computational-audit.md). AI assisted manuscript drafting and organization. Author review and full literature verification remain necessary.
 
 # References
 
