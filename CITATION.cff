@@ -1,9 +1,16 @@
 cff-version: 1.2.0
-message: "Please cite this working research repository with its exact commit or release. It is not a peer-reviewed publication."
+message: "Please cite the exact release of this working research repository. Original research materials are licensed under CC BY 4.0 and original software under Apache-2.0. See LICENSE for scope and third-party exceptions. Independent peer review is pending."
 title: "The Multilevel Evolutionary Selection Hypothesis: A Framework for Affective Evaluation, Phenotypic Evolution, and Lineage Persistence"
 type: software
 authors:
-  - name: "SamsDevForge"
+  - given-names: "Shrisamarth"
+    family-names: "Tonmare"
+    email: "samarthtonmare@gmail.com"
+version: "0.1.0"
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+license-url: "https://github.com/SamsDevForge/MESH/blob/v0.1.0/LICENSE"
 repository-code: "https://github.com/SamsDevForge/MESH"
 url: "https://github.com/SamsDevForge/MESH"
 abstract: "A proposed theoretical and computational framework for reciprocal dynamics between affective evaluation, behaviour, phenotypic evolution and lineage persistence. MESH-UV is a specialized application. Research is under development."

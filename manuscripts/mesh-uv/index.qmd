@@ -1,6 +1,6 @@
 ---
 title: "MESH-UV: Affective Evaluation Thresholds and the Uncanny Valley"
-author: "SamsDevForge (academic author metadata pending)"
+author: "Shrisamarth Tonmare"
 abstract: |
   We study nonlinear affinity as a specialized application of MESH using synthetic evaluators frozen before testing on independently varied resemblance, discrepancy, familiarity, and task context. Perceptual mismatch and appraisal each met a joint rise, dip, and recovery criterion on the same two of 24 tested path orders in both contexts. Task-specific compatibility improved held-out prediction in a synthetic replication task. The results show how path selection and perceptual discrepancy can generate valleys in this model. Human reproductive appraisal remains an empirical question.
 bibliography: ../../literature/references.bib
@@ -62,7 +62,7 @@ The experiment establishes computational sufficiency for path-dependent nonlinea
 
 # Declarations
 
-The reported observations are synthetic. Source revisions, checksums, and the reconstruction procedure are recorded in the [computational audit](../../research-notes/computational-audit.md). Academic author details, funding, conflicts, and author review remain pending. AI assisted drafting.
+The reported observations are synthetic. Source revisions, checksums, and the reconstruction procedure are recorded in the [computational audit](../../research-notes/computational-audit.md). Affiliation, funding, conflicts, and author review remain pending. AI assisted drafting.
 
 # References
 
