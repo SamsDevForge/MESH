@@ -1,0 +1,20 @@
+{
+  "title": "The Multilevel Evolutionary Selection Hypothesis: A Framework for Affective Evaluation, Phenotypic Evolution, and Lineage Persistence",
+  "creators": [
+    {
+      "name": "Tonmare, Shrisamarth"
+    }
+  ],
+  "upload_type": "software",
+  "description": "<p>MESH is a proposed theoretical and computational framework for reciprocal dynamics between affective evaluation, behaviour, phenotypic evolution and lineage persistence. MESH-UV is a specialized application. The archive includes working manuscripts, mathematical specifications, simulation code and synthetic results. The simulations describe outcomes under the stated model assumptions. Empirical validation and independent peer review remain pending.</p><p>Original research prose, manuscript drafts, documentation, conceptual diagrams, and original research figures and data are licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\">Creative Commons Attribution 4.0 International (CC-BY-4.0)</a> where copyright or similar rights apply. Original software source code, executable scripts, code portions of notebooks, tests, and software configuration and build files are licensed under the <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache License, Version 2.0 (Apache-2.0)</a>. Each license applies to its respective portions of mixed files. Third-party license notices take precedence for third-party material. Cited papers, external datasets and external images retain their existing licensing. See the <a href=\"https://github.com/SamsDevForge/MESH/blob/v0.1.1/LICENSE\">release licensing statement</a>.</p>",
+  "access_right": "open",
+  "license": "other-open",
+  "keywords": [
+    "uncanny valley",
+    "evolutionary biology",
+    "evolutionary psychology",
+    "phenotypic selection",
+    "agent-based modelling",
+    "lineage persistence"
+  ]
+}
