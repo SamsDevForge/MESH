@@ -49,6 +49,8 @@ Both working manuscripts integrate the audited simulation findings. The studies 
 
 ## Citation and licensing
 
-[Citation metadata](CITATION.cff) · [License scope](LICENSE) · [Change history](CHANGELOG.md). Original research material: CC BY 4.0; original software: Apache-2.0. Cite an exact commit or release. No DOI has been registered.
+[Citation metadata](CITATION.cff) · [License scope](LICENSE) · [Change history](CHANGELOG.md). Original research material: CC BY 4.0; original software: Apache-2.0. Cite an exact commit or release.
+
+For the archived foundational research release (v0.1.1), cite [10.5281/zenodo.24853385](https://doi.org/10.5281/zenodo.24853385).
 
 Research ethics and limitations are consolidated in the foundational manuscript. Maintained by [SamsDevForge](https://github.com/SamsDevForge).
