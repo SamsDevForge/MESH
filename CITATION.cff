@@ -6,13 +6,16 @@ authors:
   - given-names: "Shrisamarth"
     family-names: "Tonmare"
     email: "samarthtonmare@gmail.com"
-version: "0.1.0"
+version: "0.1.1"
+date-released: "2026-12-05"
+doi: "10.5281/zenodo.24853385"
+commit: "76b89e70dc59628f0465f7242c41169e82e4b287"
 license:
   - CC-BY-4.0
   - Apache-2.0
-license-url: "https://github.com/SamsDevForge/MESH/blob/v0.1.0/LICENSE"
+license-url: "https://github.com/SamsDevForge/MESH/blob/v0.1.1/LICENSE"
 repository-code: "https://github.com/SamsDevForge/MESH"
-url: "https://github.com/SamsDevForge/MESH"
+url: "https://github.com/SamsDevForge/MESH/releases/tag/v0.1.1"
 abstract: "A proposed theoretical and computational framework for reciprocal dynamics between affective evaluation, behaviour, phenotypic evolution and lineage persistence. MESH-UV is a specialized application. Research is under development."
 keywords:
   - uncanny valley
